@@ -1,0 +1,114 @@
+{
+  "url": "http://127.0.0.1:9091/skiers/101/stats",
+  "expectedLimit": 30,
+  "concurrency": 1,
+  "windows": [
+    {
+      "responses": [
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 200
+        },
+        {
+          "http": 429,
+          "retryAfter": "1"
+        }
+      ],
+      "elapsedFromWindowStartMs": 114.224,
+      "endedInSameWindow": true
+    }
+  ],
+  "passed": true,
+  "warmup": {
+    "http": 200
+  },
+  "retry": {
+    "http": 200
+  }
+}

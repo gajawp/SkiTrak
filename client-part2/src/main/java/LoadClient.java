@@ -5,6 +5,8 @@ import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 import java.net.http.HttpClient;
 import java.nio.file.Path;
+import java.nio.file.Files;
+import java.time.Instant;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -94,6 +96,8 @@ public final class LoadClient {
         SwipeSender.Metrics mainMetrics = new SwipeSender.Metrics();
         PerformanceMetrics performanceMetrics = new PerformanceMetrics();
 
+        String hotStatus = System.getProperty("skitrak.consumerStatsUrl", "http://127.0.0.1:19090/stats");
+        String analyticsStatus = System.getProperty("skitrak.analyticsStatusUrl");
         long ingestStartMillis;
         double warmupSeconds;
         double mainSeconds;
@@ -105,7 +109,7 @@ public final class LoadClient {
 
             for (int resort = 1; resort <= resortCount; resort++) {
                 LeaderboardSubscriber subscriber =
-                        new LeaderboardSubscriber(client, baseUrl, resort);
+                        new LeaderboardSubscriber(client, baseUrl, resort, dayID);
 
                 subscribers.add(subscriber);
                 connectionFutures.add(subscriber.start());
@@ -118,7 +122,8 @@ public final class LoadClient {
 
             System.out.println("All leaderboard subscribers connected.");
 
-            long consumerBaseline = readProcessedCount(client);
+            long consumerBaseline = readCount(client, hotStatus, "uniqueSwipesProcessed");
+            long analyticsBaseline = analyticsStatus == null ? 0 : readCount(client, analyticsStatus, "persistedTotal");
             System.out.println("Consumer baseline: " + consumerBaseline);
 
             ingestStartMillis = System.currentTimeMillis();
@@ -165,7 +170,10 @@ public final class LoadClient {
                 completionError = "HTTP failures occurred; uncertain events require reconciliation";
             } else {
                 try {
-                    awaitConsumer(client, consumerBaseline, accepted);
+                    awaitConsumer(client, hotStatus, "uniqueSwipesProcessed", consumerBaseline, accepted);
+                    if (analyticsStatus != null) {
+                        awaitConsumer(client, analyticsStatus, "persistedTotal", analyticsBaseline, accepted);
+                    }
                 } catch (InterruptedException error) {
                     Thread.currentThread().interrupt();
                     throw error;
@@ -262,6 +270,16 @@ public final class LoadClient {
 
         if (completionError != null) {
             throw new IllegalStateException(completionError);
+        }
+
+        if (analyticsStatus != null) {
+            String url = baseUrl + "/metrics?resortID=1&skierID=1&n=100&seasonID=" + seasonID
+                    + "&dayID=" + dayID + "&startTime=" + Instant.ofEpochMilli(ingestStartMillis)
+                    + "&endTime=" + Instant.now();
+            String json = getJson(client, url, 60);
+            Files.writeString(resultsDirectory.resolve("metrics.json"), json);
+            System.out.println("GET /metrics -> 200");
+            System.out.println(json);
         }
 
         System.out.printf(
@@ -416,7 +434,7 @@ public final class LoadClient {
     }
 
     // Requires no concurrent producers and no pre-existing processing backlog.
-    private static void awaitConsumer(HttpClient client, long baseline, long accepted)
+    static void awaitConsumer(HttpClient client, String url, String field, long baseline, long accepted)
             throws Exception {
         long expected = Math.addExact(baseline, accepted);
         long timeoutSeconds = Long.getLong("skitrak.drainTimeoutSeconds", 300L);
@@ -426,7 +444,7 @@ public final class LoadClient {
         long start = System.nanoTime();
         long timeoutNanos = TimeUnit.SECONDS.toNanos(timeoutSeconds);
         while (true) {
-            long processed = readProcessedCount(client);
+            long processed = readCount(client, url, field);
             if (processed == expected) {
                 System.out.printf(
                         "Consumer caught up: %,d events; drain wait %.3f seconds%n",
@@ -445,26 +463,23 @@ public final class LoadClient {
         }
     }
 
-    private static long readProcessedCount(HttpClient client) throws Exception {
-        String statsUrl = System.getProperty(
-                "skitrak.consumerStatsUrl", "http://127.0.0.1:19090/stats");
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(statsUrl))
-                .timeout(Duration.ofSeconds(5))
-                .GET().build();
-        HttpResponse<String> response = client.send(
-                request, HttpResponse.BodyHandlers.ofString());
+    static String getJson(HttpClient client, String url, int timeout) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+                .timeout(Duration.ofSeconds(timeout)).GET().build();
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() != 200) {
-            throw new IllegalStateException(
-                    "Consumer stats returned HTTP " + response.statusCode());
+            throw new IllegalStateException("GET " + url + " returned " + response.statusCode());
         }
-        Matcher matcher = Pattern.compile(
-                        "\"uniqueSwipesProcessed\"\\s*:\\s*(\\d+)")
-                .matcher(response.body());
-        if (!matcher.find()) {
-            throw new IllegalStateException("Missing uniqueSwipesProcessed");
+        return response.body();
+    }
+
+    static long readCount(HttpClient client, String url, String field) throws Exception {
+        Matcher match = Pattern.compile("\"" + Pattern.quote(field) + "\"\\s*:\\s*(\\d+)")
+                .matcher(getJson(client, url, 5));
+        if (!match.find()) {
+            throw new IllegalStateException("Missing " + field);
         }
-        return Long.parseLong(matcher.group(1));
+        return Long.parseLong(match.group(1));
     }
 
     private static double secondsSince(long startNanos) {

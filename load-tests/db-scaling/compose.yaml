@@ -1,0 +1,11 @@
+x-shard: &shard
+  image: postgres:17
+  environment:
+    POSTGRES_PASSWORD: ${SCALING_PASSWORD:?Start with run.sh}
+  ports:
+    - "127.0.0.1::5432"
+
+services:
+  shard-a: *shard
+  shard-b: *shard
+  shard-c: *shard

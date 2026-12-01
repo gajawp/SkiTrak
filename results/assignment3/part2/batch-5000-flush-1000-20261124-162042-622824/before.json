@@ -1,0 +1,27 @@
+{
+  "fresh": 0,
+  "committedBatches": 0,
+  "retries": 0,
+  "deadLetters": 0,
+  "circuit": "closed",
+  "writePool": {
+    "pool_min": 0,
+    "pool_max": 2,
+    "pool_size": 0,
+    "pool_available": 0,
+    "requests_waiting": 0
+  },
+  "persistedTotal": 62005,
+  "readPool": {
+    "requests_num": 1,
+    "requests_queued": 1,
+    "connections_num": 1,
+    "connections_ms": 21,
+    "requests_wait_ms": 21,
+    "pool_min": 0,
+    "pool_max": 4,
+    "pool_size": 1,
+    "pool_available": 0,
+    "requests_waiting": 0
+  }
+}

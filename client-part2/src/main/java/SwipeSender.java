@@ -70,7 +70,7 @@ public final class SwipeSender implements Runnable {
             }
 
             try {
-                sendWithRetries(event);
+                sendWithRetries(client, baseUrl, event, metrics, performanceMetrics);
             } catch (InterruptedException error) {
                 metrics.failed.increment();
                 Thread.currentThread().interrupt();
@@ -81,7 +81,8 @@ public final class SwipeSender implements Runnable {
         }
     }
 
-    private void sendWithRetries(SwipeEvent event)
+    static void sendWithRetries(HttpClient client, String baseUrl, SwipeEvent event,
+                                Metrics metrics, PerformanceMetrics performanceMetrics)
             throws InterruptedException {
 
         HttpRequest request = HttpRequest.newBuilder()

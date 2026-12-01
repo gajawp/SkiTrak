@@ -1,0 +1,15 @@
+{
+  "persistedBefore": 47005,
+  "persistedAfter": 62005,
+  "newSwipes": 15000,
+  "committedBatches": 16,
+  "meanRowsPerBatch": 937.5,
+  "ingestStartToLastWriteSeconds": 3.9922,
+  "persistedSwipesPerSecond": 3757.29,
+  "successfulBatchWriteMs": {
+    "p50": 22.087,
+    "p95": 170.468,
+    "p99": 170.468
+  },
+  "databaseRetries": 0
+}

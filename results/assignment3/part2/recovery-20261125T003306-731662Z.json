@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "skier": 2000000109,
+  "day": 27,
+  "before": {
+    "fresh": 0,
+    "committedBatches": 2,
+    "retries": 0,
+    "deadLetters": 1,
+    "circuit": "closed",
+    "writePool": {
+      "requests_num": 2,
+      "requests_queued": 1,
+      "connections_num": 1,
+      "connections_ms": 12,
+      "requests_wait_ms": 13,
+      "usage_ms": 10,
+      "pool_min": 0,
+      "pool_max": 2,
+      "pool_size": 1,
+      "pool_available": 1,
+      "requests_waiting": 0
+    },
+    "persistedTotal": 77005,
+    "readPool": {
+      "requests_num": 8,
+      "requests_queued": 1,
+      "connections_num": 1,
+      "connections_ms": 19,
+      "requests_wait_ms": 19,
+      "usage_ms": 20,
+      "pool_min": 0,
+      "pool_max": 4,
+      "pool_size": 1,
+      "pool_available": 0,
+      "requests_waiting": 0
+    }
+  },
+  "statsBefore": {
+    "skierID": 2000000109,
+    "totalRuns": 0,
+    "favoriteLift": null,
+    "totalVertical": 0,
+    "perResortDay": []
+  },
+  "liveVerticalBefore": 0,
+  "accepted": [
+    {
+      "eventId": "b842732a-bfcd-4917-9ae1-1b2f00f38fac",
+      "minute": 10,
+      "http": 201
+    },
+    {
+      "eventId": "5d686790-f639-48c8-84ef-03c9af8f0785",
+      "minute": 11,
+      "http": 201
+    }
+  ],
+  "leaderboardDuringOutage": {
+    "resortID": "1",
+    "dayID": "27",
+    "version": 1,
+    "serverTimestamp": "2026-11-25T00:33:07.029686389Z",
+    "sourceTimestamp": "2026-11-25T00:33:07.008497764Z",
+    "top": [
+      {
+        "rank": 1,
+        "skierID": "2000000109",
+        "vertical": 148
+      }
+    ]
+  },
+  "statsDuringOutage": {
+    "http": 503,
+    "body": {
+      "error": "analytics database unavailable"
+    }
+  },
+  "writerDuringOutage": {
+    "fresh": 0,
+    "committedBatches": 2,
+    "retries": 3,
+    "deadLetters": 1,
+    "circuit": "open",
+    "writePool": {
+      "requests_num": 5,
+      "requests_queued": 3,
+      "connections_num": 7,
+      "connections_ms": 12,
+      "requests_wait_ms": 10016,
+      "usage_ms": 11,
+      "returns_bad": 1,
+      "connections_errors": 6,
+      "requests_errors": 2,
+      "pool_min": 0,
+      "pool_max": 2,
+      "pool_size": 2,
+      "pool_available": 0,
+      "requests_waiting": 2
+    },
+    "error": "analytics database unavailable"
+  },
+  "after": {
+    "fresh": 2,
+    "committedBatches": 4,
+    "retries": 3,
+    "deadLetters": 1,
+    "circuit": "closed",
+    "writePool": {
+      "requests_num": 7,
+      "requests_queued": 3,
+      "connections_num": 9,
+      "connections_ms": 49,
+      "requests_wait_ms": 10016,
+      "usage_ms": 44,
+      "returns_bad": 1,
+      "connections_errors": 6,
+      "requests_errors": 2,
+      "pool_min": 0,
+      "pool_max": 2,
+      "pool_size": 2,
+      "pool_available": 2,
+      "requests_waiting": 0
+    },
+    "persistedTotal": 77007,
+    "readPool": {
+      "requests_num": 20,
+      "requests_queued": 3,
+      "connections_num": 9,
+      "connections_ms": 54,
+      "requests_wait_ms": 6758,
+      "usage_ms": 82,
+      "returns_bad": 1,
+      "connections_errors": 6,
+      "requests_errors": 1,
+      "pool_min": 0,
+      "pool_max": 4,
+      "pool_size": 2,
+      "pool_available": 1,
+      "requests_waiting": 0
+    }
+  },
+  "statsAfter": {
+    "skierID": 2000000109,
+    "totalRuns": 2,
+    "favoriteLift": 2,
+    "totalVertical": 148,
+    "perResortDay": [
+      {
+        "resortID": 1,
+        "seasonID": 2026,
+        "dayID": 27,
+        "totalRuns": 2,
+        "totalVertical": 148,
+        "favoriteLift": 2
+      }
+    ]
+  }
+}

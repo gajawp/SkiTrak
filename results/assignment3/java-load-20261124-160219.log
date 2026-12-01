@@ -1,0 +1,114 @@
+PostgreSQL baseline: 5
+=== SkiTrak Client Part 2 ===
+Target: http://127.0.0.1:18081/ski-servlet
+Total swipes: 2000
+Warmup threads: 32
+Main threads: 32
+Resorts / subscribers: 10
+
+Generated 2,000 swipes in 0.008 seconds
+Connecting leaderboard subscribers...
+All leaderboard subscribers connected.
+Consumer baseline: 1
+
+Starting warmup: 32 threads, 200 swipes
+Warmup complete: 0.118 seconds
+
+Starting main phase: 32 threads, 1,800 swipes
+Consumer caught up: 2,001 events; drain wait 0.509 seconds
+Consumer caught up: 2,005 events; drain wait 0.006 seconds
+
+=== Warmup Results ===
+Successful swipes: 200
+Failed swipes: 0
+HTTP attempts: 200
+Retries: 0
+Non-201 responses: 0
+I/O errors: 0
+Runtime: 0.118 seconds
+Throughput: 1,698.40 swipes/sec
+
+=== Main Results ===
+Successful swipes: 1,800
+Failed swipes: 0
+HTTP attempts: 1,800
+Retries: 0
+Non-201 responses: 0
+I/O errors: 0
+Runtime: 0.748 seconds
+Throughput: 2,406.88 swipes/sec
+
+=== Overall Ingest Results ===
+Successful swipes: 2,000
+Failed swipes: 0
+HTTP attempts: 2,000
+Retry attempts: 0
+Queue underflows: 0
+Events left in queue: 0
+Generation time: 0.008 seconds
+Warmup time: 0.118 seconds
+Main phase time: 0.748 seconds
+Ingest runtime: 0.867 seconds
+Wall-clock runtime before reporting/export: 1.621 seconds
+Ingest throughput, including warmup: 2,307.97 swipes/sec
+Throughput including setup and consumer wait: 1,233.67 swipes/sec
+HTTP: one shared HttpClient; connections reused internally.
+Physical HTTP connection counts: not exposed by this client API.
+
+=== WebSocket Results ===
+Resort 1: updates=16, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 71.575 ms
+Resort 2: updates=19, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 61.816 ms
+Resort 3: updates=20, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 61.530 ms
+Resort 4: updates=19, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 61.298 ms
+Resort 5: updates=17, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 61.126 ms
+Resort 6: updates=18, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 60.895 ms
+Resort 7: updates=19, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 60.708 ms
+Resort 8: updates=17, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 60.498 ms
+Resort 9: updates=13, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 60.264 ms
+Resort 10: updates=14, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 60.061 ms
+Total leaderboard updates: 172
+Total WebSocket connections: 10
+Total WebSocket reconnections: 0
+WebSocket latency not measured: requires correlated timing.
+Consumer count verification does not verify final WebSocket delivery.
+
+=== HTTP Attempt Latency ===
+Recorded attempts: 2,000
+Includes retry attempts; excludes retry backoff.
+Status code 0 represents an attempt without an HTTP response.
+Mean: 13.215 ms
+Median: 12.626 ms
+p95: 23.380 ms
+p99: 29.242 ms
+Min: 1.362 ms
+Max: 35.049 ms
+
+=== Throughput Per Resort ===
+Resort 1: 199 successful swipes, 229.64 swipes/sec
+Resort 2: 209 successful swipes, 241.18 swipes/sec
+Resort 3: 220 successful swipes, 253.88 swipes/sec
+Resort 4: 168 successful swipes, 193.87 swipes/sec
+Resort 5: 200 successful swipes, 230.80 swipes/sec
+Resort 6: 207 successful swipes, 238.88 swipes/sec
+Resort 7: 169 successful swipes, 195.02 swipes/sec
+Resort 8: 222 successful swipes, 256.18 swipes/sec
+Resort 9: 212 successful swipes, 244.64 swipes/sec
+Resort 10: 194 successful swipes, 223.87 swipes/sec
+
+=== Saved Results ===
+Swipe CSV: /Users/preethigajawada/Desktop/Courses/DistributedSystems/SkiTrak Assignment/results/part2-32threads-1795564941333/swipes.csv
+Throughput CSV: /Users/preethigajawada/Desktop/Courses/DistributedSystems/SkiTrak Assignment/results/part2-32threads-1795564941333/throughput.csv
+GET /metrics -> 200
+{"skierStats":{"skierID":1,"totalRuns":0,"favoriteLift":null,"totalVertical":0,"perResortDay":[]},"leaderboard":[{"skier_id":13324,"vertical":397},{"skier_id":21130,"vertical":397},{"skier_id":32042,"vertical":397},{"skier_id":33386,"vertical":397},{"skier_id":38474,"vertical":397},{"skier_id":39456,"vertical":397},{"skier_id":48511,"vertical":397},{"skier_id":56406,"vertical":397},{"skier_id":56876,"vertical":397},{"skier_id":66749,"vertical":397},{"skier_id":70300,"vertical":397},{"skier_id":99628,"vertical":397},{"skier_id":21466,"vertical":383},{"skier_id":28930,"vertical":383},{"skier_id":55674,"vertical":383},{"skier_id":71206,"vertical":383},{"skier_id":76105,"vertical":383},{"skier_id":1487,"vertical":374},{"skier_id":34088,"vertical":374},{"skier_id":43254,"vertical":374},{"skier_id":47681,"vertical":374},{"skier_id":47923,"vertical":374},{"skier_id":48717,"vertical":374},{"skier_id":60126,"vertical":374},{"skier_id":10230,"vertical":368},{"skier_id":53595,"vertical":368},{"skier_id":60356,"vertical":368},{"skier_id":64626,"vertical":368},{"skier_id":92607,"vertical":368},{"skier_id":97181,"vertical":368},{"skier_id":5759,"vertical":364},{"skier_id":15981,"vertical":364},{"skier_id":32963,"vertical":364},{"skier_id":57468,"vertical":364},{"skier_id":63449,"vertical":364},{"skier_id":73283,"vertical":364},{"skier_id":76607,"vertical":364},{"skier_id":81401,"vertical":364},{"skier_id":91221,"vertical":364},{"skier_id":1546,"vertical":357},{"skier_id":4332,"vertical":357},{"skier_id":14474,"vertical":357},{"skier_id":32203,"vertical":357},{"skier_id":37006,"vertical":357},{"skier_id":43948,"vertical":357},{"skier_id":53975,"vertical":357},{"skier_id":56113,"vertical":357},{"skier_id":59157,"vertical":357},{"skier_id":68036,"vertical":357},{"skier_id":79036,"vertical":357},{"skier_id":82287,"vertical":357},{"skier_id":14816,"vertical":344},{"skier_id":16484,"vertical":344},{"skier_id":56378,"vertical":344},{"skier_id":77439,"vertical":344},{"skier_id":81630,"vertical":344},{"skier_id":17379,"vertical":340},{"skier_id":52306,"vertical":340},{"skier_id":86477,"vertical":340},{"skier_id":87757,"vertical":340},{"skier_id":10374,"vertical":336},{"skier_id":14016,"vertical":336},{"skier_id":23129,"vertical":336},{"skier_id":46183,"vertical":336},{"skier_id":83402,"vertical":336},{"skier_id":84454,"vertical":336},{"skier_id":3445,"vertical":315},{"skier_id":39757,"vertical":315},{"skier_id":42589,"vertical":315},{"skier_id":66553,"vertical":315},{"skier_id":2343,"vertical":296},{"skier_id":43963,"vertical":296},{"skier_id":65265,"vertical":296},{"skier_id":67057,"vertical":296},{"skier_id":28644,"vertical":288},{"skier_id":43717,"vertical":288},{"skier_id":65004,"vertical":288},{"skier_id":85230,"vertical":288},{"skier_id":85468,"vertical":288},{"skier_id":31812,"vertical":273},{"skier_id":32404,"vertical":273},{"skier_id":37581,"vertical":273},{"skier_id":39167,"vertical":273},{"skier_id":51463,"vertical":273},{"skier_id":93887,"vertical":273},{"skier_id":29015,"vertical":269},{"skier_id":48727,"vertical":269},{"skier_id":80373,"vertical":269},{"skier_id":95210,"vertical":269},{"skier_id":96986,"vertical":269},{"skier_id":19712,"vertical":267},{"skier_id":86452,"vertical":267},{"skier_id":88950,"vertical":267},{"skier_id":15291,"vertical":262},{"skier_id":16262,"vertical":262},{"skier_id":41904,"vertical":262},{"skier_id":64935,"vertical":262},{"skier_id":80973,"vertical":262},{"skier_id":8980,"vertical":250},{"skier_id":30965,"vertical":250}],"visitedResorts":[],"activeSkiers":1987,"window":{"startTime":"2026-11-25T00:02:19.928000+00:00","endTime":"2026-11-25T00:02:21.350540+00:00"},"leaderboardScope":{"resortID":1,"seasonID":2026,"dayID":3},"swipesPerSecond":[{"bucket":"2026-11-25T00:02:19+00:00","runs":106},{"bucket":"2026-11-25T00:02:20+00:00","runs":1894}],"swipesPerMinute":[{"bucket":"2026-11-25T00:02:00+00:00","runs":2000}],"mostActiveSkiers":[{"skier_id":66865,"vertical":651},{"skier_id":65265,"vertical":592},{"skier_id":24270,"vertical":578},{"skier_id":21084,"vertical":517},{"skier_id":94271,"vertical":480},{"skier_id":30542,"vertical":473},{"skier_id":48717,"vertical":473},{"skier_id":87949,"vertical":462},{"skier_id":89329,"vertical":450},{"skier_id":8,"vertical":397},{"skier_id":2089,"vertical":397},{"skier_id":4959,"vertical":397},{"skier_id":5276,"vertical":397},{"skier_id":6811,"vertical":397},{"skier_id":7249,"vertical":397},{"skier_id":7353,"vertical":397},{"skier_id":8959,"vertical":397},{"skier_id":9551,"vertical":397},{"skier_id":9572,"vertical":397},{"skier_id":10557,"vertical":397},{"skier_id":13324,"vertical":397},{"skier_id":14624,"vertical":397},{"skier_id":20753,"vertical":397},{"skier_id":21130,"vertical":397},{"skier_id":24873,"vertical":397},{"skier_id":29325,"vertical":397},{"skier_id":31006,"vertical":397},{"skier_id":32042,"vertical":397},{"skier_id":33386,"vertical":397},{"skier_id":35741,"vertical":397},{"skier_id":36596,"vertical":397},{"skier_id":37183,"vertical":397},{"skier_id":38255,"vertical":397},{"skier_id":38474,"vertical":397},{"skier_id":39456,"vertical":397},{"skier_id":40174,"vertical":397},{"skier_id":43832,"vertical":397},{"skier_id":45334,"vertical":397},{"skier_id":45654,"vertical":397},{"skier_id":45666,"vertical":397},{"skier_id":46583,"vertical":397},{"skier_id":46893,"vertical":397},{"skier_id":47319,"vertical":397},{"skier_id":48511,"vertical":397},{"skier_id":48751,"vertical":397},{"skier_id":53827,"vertical":397},{"skier_id":56406,"vertical":397},{"skier_id":56876,"vertical":397},{"skier_id":57117,"vertical":397},{"skier_id":57247,"vertical":397},{"skier_id":57939,"vertical":397},{"skier_id":59414,"vertical":397},{"skier_id":61710,"vertical":397},{"skier_id":62015,"vertical":397},{"skier_id":63108,"vertical":397},{"skier_id":66749,"vertical":397},{"skier_id":69382,"vertical":397},{"skier_id":70300,"vertical":397},{"skier_id":73094,"vertical":397},{"skier_id":74369,"vertical":397},{"skier_id":81250,"vertical":397},{"skier_id":82638,"vertical":397},{"skier_id":83554,"vertical":397},{"skier_id":85728,"vertical":397},{"skier_id":86397,"vertical":397},{"skier_id":87089,"vertical":397},{"skier_id":93283,"vertical":397},{"skier_id":99197,"vertical":397},{"skier_id":99628,"vertical":397},{"skier_id":67811,"vertical":394},{"skier_id":1144,"vertical":383},{"skier_id":3705,"vertical":383},{"skier_id":13312,"vertical":383},{"skier_id":15904,"vertical":383},{"skier_id":18084,"vertical":383},{"skier_id":20266,"vertical":383},{"skier_id":20683,"vertical":383},{"skier_id":21466,"vertical":383},{"skier_id":23904,"vertical":383},{"skier_id":24908,"vertical":383},{"skier_id":25158,"vertical":383},{"skier_id":28930,"vertical":383},{"skier_id":29984,"vertical":383},{"skier_id":30100,"vertical":383},{"skier_id":33503,"vertical":383},{"skier_id":35334,"vertical":383},{"skier_id":35654,"vertical":383},{"skier_id":37160,"vertical":383},{"skier_id":37643,"vertical":383},{"skier_id":44713,"vertical":383},{"skier_id":45548,"vertical":383},{"skier_id":48441,"vertical":383},{"skier_id":49623,"vertical":383},{"skier_id":50726,"vertical":383},{"skier_id":52886,"vertical":383},{"skier_id":53349,"vertical":383},{"skier_id":55674,"vertical":383},{"skier_id":60002,"vertical":383},{"skier_id":64928,"vertical":383},{"skier_id":67973,"vertical":383}],"mostActiveResorts":[{"resort_id":8,"runs":222},{"resort_id":3,"runs":220},{"resort_id":9,"runs":212},{"resort_id":2,"runs":210},{"resort_id":6,"runs":207},{"resort_id":1,"runs":203},{"resort_id":5,"runs":200},{"resort_id":10,"runs":194},{"resort_id":7,"runs":169},{"resort_id":4,"runs":168}],"participationByDays":[{"active_days":1,"skiers":1989},{"active_days":2,"skiers":1}],"persistedTotal":2005,"queryMs":{"skierStats":0.565,"leaderboard":0.979,"visitedResorts":0.666,"activeSkiers":1.268}}
+
+RUN COMPLETE: All 2,000 swipes accounted for; consumer count verified.

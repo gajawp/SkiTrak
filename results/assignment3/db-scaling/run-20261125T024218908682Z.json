@@ -1,0 +1,339 @@
+{
+  "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+  "platform": "local Docker Compose",
+  "seed": 20000,
+  "rides": 100000,
+  "virtualNodesPerShard": 256,
+  "writerSessions": 6,
+  "logicalReaders": 2,
+  "fsync": "on",
+  "synchronousCommit": "on",
+  "trials": [
+    {
+      "shards": 2,
+      "batchCap": 500,
+      "seconds": 0.3926,
+      "writesPerSecond": 254720.72,
+      "readsPerSecond": 1821.25,
+      "batchWrite": {
+        "count": 204,
+        "p50Ms": 9.049,
+        "p95Ms": 26.349
+      },
+      "skierRead": {
+        "count": 715,
+        "p50Ms": 0.937,
+        "p95Ms": 2.216
+      },
+      "storedRows": {
+        "shard-a": 59666,
+        "shard-b": 60334
+      },
+      "repeat": 1
+    },
+    {
+      "shards": 1,
+      "batchCap": 1,
+      "seconds": 14.1703,
+      "writesPerSecond": 7056.99,
+      "readsPerSecond": 4761.07,
+      "batchWrite": {
+        "count": 100000,
+        "p50Ms": 0.777,
+        "p95Ms": 1.319
+      },
+      "skierRead": {
+        "count": 67466,
+        "p50Ms": 0.388,
+        "p95Ms": 0.67
+      },
+      "storedRows": {
+        "shard-a": 120000
+      },
+      "repeat": 1
+    },
+    {
+      "shards": 1,
+      "batchCap": 500,
+      "seconds": 0.7323,
+      "writesPerSecond": 136551.48,
+      "readsPerSecond": 3822.08,
+      "batchWrite": {
+        "count": 204,
+        "p50Ms": 16.313,
+        "p95Ms": 51.112
+      },
+      "skierRead": {
+        "count": 2799,
+        "p50Ms": 0.327,
+        "p95Ms": 1.322
+      },
+      "storedRows": {
+        "shard-a": 120000
+      },
+      "repeat": 1
+    },
+    {
+      "shards": 3,
+      "batchCap": 500,
+      "seconds": 0.3373,
+      "writesPerSecond": 296473.6,
+      "readsPerSecond": 1550.56,
+      "batchWrite": {
+        "count": 204,
+        "p50Ms": 7.882,
+        "p95Ms": 20.3
+      },
+      "skierRead": {
+        "count": 523,
+        "p50Ms": 1.126,
+        "p95Ms": 2.676
+      },
+      "storedRows": {
+        "shard-a": 42721,
+        "shard-b": 39683,
+        "shard-c": 37596
+      },
+      "repeat": 1,
+      "leaderboard": {
+        "rawSerial": {
+          "count": 10,
+          "p50Ms": 7.864,
+          "p95Ms": 9.941
+        },
+        "rollupSerial": {
+          "count": 10,
+          "p50Ms": 4.326,
+          "p95Ms": 4.757
+        },
+        "rollupParallel": {
+          "count": 10,
+          "p50Ms": 2.155,
+          "p95Ms": 2.672
+        }
+      }
+    },
+    {
+      "shards": 2,
+      "batchCap": 500,
+      "seconds": 0.4002,
+      "writesPerSecond": 249904.52,
+      "readsPerSecond": 1999.24,
+      "batchWrite": {
+        "count": 204,
+        "p50Ms": 9.12,
+        "p95Ms": 29.35
+      },
+      "skierRead": {
+        "count": 800,
+        "p50Ms": 0.875,
+        "p95Ms": 1.958
+      },
+      "storedRows": {
+        "shard-a": 59666,
+        "shard-b": 60334
+      },
+      "repeat": 2
+    },
+    {
+      "shards": 1,
+      "batchCap": 500,
+      "seconds": 0.7333,
+      "writesPerSecond": 136368.6,
+      "readsPerSecond": 3191.03,
+      "batchWrite": {
+        "count": 204,
+        "p50Ms": 16.885,
+        "p95Ms": 55.392
+      },
+      "skierRead": {
+        "count": 2340,
+        "p50Ms": 0.387,
+        "p95Ms": 1.548
+      },
+      "storedRows": {
+        "shard-a": 120000
+      },
+      "repeat": 2
+    },
+    {
+      "shards": 3,
+      "batchCap": 500,
+      "seconds": 0.3547,
+      "writesPerSecond": 281963.47,
+      "readsPerSecond": 1418.28,
+      "batchWrite": {
+        "count": 204,
+        "p50Ms": 7.976,
+        "p95Ms": 16.476
+      },
+      "skierRead": {
+        "count": 503,
+        "p50Ms": 1.218,
+        "p95Ms": 2.733
+      },
+      "storedRows": {
+        "shard-a": 42721,
+        "shard-b": 39683,
+        "shard-c": 37596
+      },
+      "repeat": 2,
+      "leaderboard": {
+        "rawSerial": {
+          "count": 10,
+          "p50Ms": 7.808,
+          "p95Ms": 9.738
+        },
+        "rollupSerial": {
+          "count": 10,
+          "p50Ms": 4.228,
+          "p95Ms": 4.688
+        },
+        "rollupParallel": {
+          "count": 10,
+          "p50Ms": 2.21,
+          "p95Ms": 2.574
+        }
+      }
+    },
+    {
+      "shards": 1,
+      "batchCap": 1,
+      "seconds": 14.4485,
+      "writesPerSecond": 6921.13,
+      "readsPerSecond": 4661.38,
+      "batchWrite": {
+        "count": 100000,
+        "p50Ms": 0.777,
+        "p95Ms": 1.374
+      },
+      "skierRead": {
+        "count": 67350,
+        "p50Ms": 0.388,
+        "p95Ms": 0.697
+      },
+      "storedRows": {
+        "shard-a": 120000
+      },
+      "repeat": 2
+    },
+    {
+      "shards": 2,
+      "batchCap": 500,
+      "seconds": 0.4004,
+      "writesPerSecond": 249743.96,
+      "readsPerSecond": 1918.03,
+      "batchWrite": {
+        "count": 204,
+        "p50Ms": 9.733,
+        "p95Ms": 24.202
+      },
+      "skierRead": {
+        "count": 768,
+        "p50Ms": 0.902,
+        "p95Ms": 2.427
+      },
+      "storedRows": {
+        "shard-a": 59666,
+        "shard-b": 60334
+      },
+      "repeat": 3
+    },
+    {
+      "shards": 3,
+      "batchCap": 500,
+      "seconds": 0.361,
+      "writesPerSecond": 276999.01,
+      "readsPerSecond": 1520.72,
+      "batchWrite": {
+        "count": 204,
+        "p50Ms": 8.404,
+        "p95Ms": 16.874
+      },
+      "skierRead": {
+        "count": 549,
+        "p50Ms": 1.12,
+        "p95Ms": 2.551
+      },
+      "storedRows": {
+        "shard-a": 42721,
+        "shard-b": 39683,
+        "shard-c": 37596
+      },
+      "repeat": 3,
+      "leaderboard": {
+        "rawSerial": {
+          "count": 10,
+          "p50Ms": 7.827,
+          "p95Ms": 10.232
+        },
+        "rollupSerial": {
+          "count": 10,
+          "p50Ms": 4.369,
+          "p95Ms": 6.447
+        },
+        "rollupParallel": {
+          "count": 10,
+          "p50Ms": 2.25,
+          "p95Ms": 2.544
+        }
+      }
+    },
+    {
+      "shards": 1,
+      "batchCap": 500,
+      "seconds": 0.6757,
+      "writesPerSecond": 148002.53,
+      "readsPerSecond": 3358.18,
+      "batchWrite": {
+        "count": 204,
+        "p50Ms": 16.946,
+        "p95Ms": 41.675
+      },
+      "skierRead": {
+        "count": 2269,
+        "p50Ms": 0.344,
+        "p95Ms": 1.537
+      },
+      "storedRows": {
+        "shard-a": 120000
+      },
+      "repeat": 3
+    },
+    {
+      "shards": 1,
+      "batchCap": 1,
+      "seconds": 14.1107,
+      "writesPerSecond": 7086.84,
+      "readsPerSecond": 4796.45,
+      "batchWrite": {
+        "count": 100000,
+        "p50Ms": 0.775,
+        "p95Ms": 1.309
+      },
+      "skierRead": {
+        "count": 67681,
+        "p50Ms": 0.385,
+        "p95Ms": 0.663
+      },
+      "storedRows": {
+        "shard-a": 120000
+      },
+      "repeat": 3
+    }
+  ],
+  "expansion": {
+    "moved": 37596,
+    "total": 120000,
+    "percent": 31.33,
+    "copyAndCleanupSeconds": 1.606,
+    "perShardAfter": {
+      "shard-a": 42721,
+      "shard-b": 39683,
+      "shard-c": 37596
+    },
+    "changedBetweenOldShards": 0,
+    "replayVerifiedAfterMove": true
+  },
+  "status": "passed"
+}

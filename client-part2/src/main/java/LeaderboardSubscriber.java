@@ -45,8 +45,12 @@ public final class LeaderboardSubscriber implements AutoCloseable {
     public LeaderboardSubscriber(HttpClient client,
                                  String baseUrl,
                                  int resortID) {
+        this(client, baseUrl, resortID, null);
+    }
 
-        if (client == null || baseUrl == null || resortID <= 0) {
+    public LeaderboardSubscriber(HttpClient client, String baseUrl, int resortID, Integer dayID) {
+
+        if (client == null || baseUrl == null || resortID <= 0 || (dayID != null && dayID <= 0)) {
             throw new IllegalArgumentException(
                     "A client, base URL, and positive resort ID are required");
         }
@@ -76,7 +80,7 @@ public final class LeaderboardSubscriber implements AutoCloseable {
 
         this.endpoint = URI.create(
                 scheme + "://" + base.getRawAuthority()
-                        + path + "/leaderboard/" + resortID);
+                        + path + "/leaderboard/" + resortID + (dayID == null ? "" : "?dayID=" + dayID));
 
         this.reconnectExecutor =
                 Executors.newSingleThreadScheduledExecutor(task -> {

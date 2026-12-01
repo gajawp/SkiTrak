@@ -1,0 +1,12 @@
+{
+  "batchSize": 5000,
+  "flushMs": 1000,
+  "readers": 2,
+  "writers": 2,
+  "events": 15000,
+  "warmupSwipes": 1500,
+  "mainThreads": 32,
+  "resorts": 10,
+  "season": 2026,
+  "day": 26
+}

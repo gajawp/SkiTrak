@@ -1,0 +1,128 @@
+Pager usage is off.
+BEGIN
+SET
+SET
+Database and index inventory
+ database |        postgres_version         | persisted_rides 
+----------+---------------------------------+-----------------
+ skitrak  | 17.12 (Debian 17.12-1.pgdg13+1) |           77007
+
+  table_name  |    index_name     | index_size |                                                      definition                                                      
+--------------+-------------------+------------+----------------------------------------------------------------------------------------------------------------------
+ skier_day    | resort_day_rank   | 4960 kB    | CREATE INDEX resort_day_rank ON public.skier_day USING btree (resort_id, season_id, day_id, vertical DESC, skier_id)
+ skier_day    | skier_day_pkey    | 3064 kB    | CREATE UNIQUE INDEX skier_day_pkey ON public.skier_day USING btree (skier_id, resort_id, season_id, day_id)
+ swipe        | swipe_pkey        | 2904 kB    | CREATE UNIQUE INDEX swipe_pkey ON public.swipe USING btree (event_id)
+ swipe        | swipe_skier_lift  | 2240 kB    | CREATE INDEX swipe_skier_lift ON public.swipe USING btree (skier_id, lift_id)
+ swipe        | swipe_time        | 24 kB      | CREATE INDEX swipe_time ON public.swipe USING brin (occurred_at) WITH (pages_per_range='16')
+ swipe_second | swipe_second_pkey | 16 kB      | CREATE UNIQUE INDEX swipe_second_pkey ON public.swipe_second USING btree (bucket)
+
+Skier 101 | resort 1 | season 2026 | ski day 23
+Activity window (start inclusive, end exclusive) 2026-11-25 00:18:19+00 to 2026-11-25 00:18:20+00
+Selectivity: rows matching the filter, before grouping or LIMIT
+    query_name     | relation  | matching_rows | table_rows | percent_matched 
+-------------------+-----------+---------------+------------+-----------------
+ Skier stats       | swipe     |             6 |      77007 |          0.0078
+ Daily leaderboard | skier_day |          1523 |      76430 |          1.9927
+ Visited resorts   | skier_day |             5 |      76430 |          0.0065
+ Active skiers     | swipe     |          4230 |      77007 |          5.4930
+
+1. Skier stats
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=12.04..12.10 rows=2 width=32) (actual time=0.030..0.031 rows=5 loops=1)
+   Group Key: resort_id, season_id, day_id, lift_id
+   Buffers: shared hit=5 read=1
+   I/O Timings: shared read=0.009
+   ->  Sort  (cost=12.04..12.05 rows=2 width=20) (actual time=0.024..0.025 rows=6 loops=1)
+         Sort Key: resort_id, season_id, day_id, lift_id
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=5 read=1
+         I/O Timings: shared read=0.009
+         ->  Bitmap Heap Scan on swipe  (cost=4.31..12.03 rows=2 width=20) (actual time=0.020..0.022 rows=6 loops=1)
+               Recheck Cond: (skier_id = 101)
+               Heap Blocks: exact=4
+               Buffers: shared hit=5 read=1
+               I/O Timings: shared read=0.009
+               ->  Bitmap Index Scan on swipe_skier_lift  (cost=0.00..4.31 rows=2 width=0) (actual time=0.016..0.016 rows=6 loops=1)
+                     Index Cond: (skier_id = 101)
+                     Buffers: shared hit=1 read=1
+                     I/O Timings: shared read=0.009
+ Planning:
+   Buffers: shared hit=15
+ Planning Time: 0.058 ms
+ Execution Time: 0.042 ms
+
+2. Daily leaderboard, top 100
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..6.13 rows=100 width=12) (actual time=0.039..0.059 rows=100 loops=1)
+   Buffers: shared hit=3 read=2
+   I/O Timings: shared read=0.023
+   ->  Index Only Scan using resort_day_rank on skier_day  (cost=0.42..86.19 rows=1501 width=12) (actual time=0.039..0.055 rows=100 loops=1)
+         Index Cond: ((resort_id = 1) AND (season_id = 2026) AND (day_id = 23))
+         Heap Fetches: 0
+         Buffers: shared hit=3 read=2
+         I/O Timings: shared read=0.023
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.024 ms
+ Execution Time: 0.065 ms
+
+3. Visited resorts
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=12.05..12.06 rows=2 width=12) (actual time=0.042..0.042 rows=5 loops=1)
+   Sort Key: (max(last_activity)) DESC, resort_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=5 read=1
+   I/O Timings: shared read=0.019
+   ->  GroupAggregate  (cost=12.01..12.04 rows=2 width=12) (actual time=0.039..0.040 rows=5 loops=1)
+         Group Key: resort_id
+         Buffers: shared hit=5 read=1
+         I/O Timings: shared read=0.019
+         ->  Sort  (cost=12.01..12.01 rows=2 width=12) (actual time=0.037..0.038 rows=5 loops=1)
+               Sort Key: resort_id
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=5 read=1
+               I/O Timings: shared read=0.019
+               ->  Bitmap Heap Scan on skier_day  (cost=4.31..12.00 rows=2 width=12) (actual time=0.034..0.036 rows=5 loops=1)
+                     Recheck Cond: (skier_id = 101)
+                     Heap Blocks: exact=4
+                     Buffers: shared hit=5 read=1
+                     I/O Timings: shared read=0.019
+                     ->  Bitmap Index Scan on skier_day_pkey  (cost=0.00..4.31 rows=2 width=0) (actual time=0.031..0.031 rows=5 loops=1)
+                           Index Cond: (skier_id = 101)
+                           Buffers: shared hit=1 read=1
+                           I/O Timings: shared read=0.019
+ Planning:
+   Buffers: shared hit=11 dirtied=1
+ Planning Time: 0.040 ms
+ Execution Time: 0.048 ms
+
+4. Active skiers in the selected second
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1057.50..1057.51 rows=1 width=8) (actual time=1.082..1.082 rows=1 loops=1)
+   Buffers: shared hit=97 read=2
+   I/O Timings: shared read=0.022
+   ->  HashAggregate  (cost=931.04..983.73 rows=4215 width=12) (actual time=0.899..1.017 rows=1446 loops=1)
+         Group Key: (swipe.skier_id / 64)
+         Batches: 1  Memory Usage: 337kB
+         Buffers: shared hit=97 read=2
+         I/O Timings: shared read=0.022
+         ->  Bitmap Heap Scan on swipe  (cost=13.08..888.16 rows=4288 width=8) (actual time=0.115..0.520 rows=4230 loops=1)
+               Recheck Cond: ((occurred_at >= '2026-11-25 00:18:19+00'::timestamp with time zone) AND (occurred_at < '2026-11-25 00:18:20+00'::timestamp with time zone))
+               Rows Removed by Index Recheck: 4489
+               Heap Blocks: lossy=91
+               Buffers: shared hit=97 read=2
+               I/O Timings: shared read=0.022
+               ->  Bitmap Index Scan on swipe_time  (cost=0.00..12.01 rows=4624 width=0) (actual time=0.038..0.038 rows=910 loops=1)
+                     Index Cond: ((occurred_at >= '2026-11-25 00:18:19+00'::timestamp with time zone) AND (occurred_at < '2026-11-25 00:18:20+00'::timestamp with time zone))
+                     Buffers: shared hit=6 read=2
+                     I/O Timings: shared read=0.022
+ Planning:
+   Buffers: shared hit=19
+ Planning Time: 0.044 ms
+ Execution Time: 1.127 ms
+
+COMMIT

@@ -1,0 +1,34 @@
+{
+  "fresh": 15000,
+  "committedBatches": 66,
+  "retries": 0,
+  "deadLetters": 0,
+  "circuit": "closed",
+  "writePool": {
+    "requests_num": 66,
+    "requests_queued": 2,
+    "connections_num": 2,
+    "connections_ms": 13,
+    "requests_wait_ms": 18,
+    "usage_ms": 420,
+    "pool_min": 0,
+    "pool_max": 2,
+    "pool_size": 2,
+    "pool_available": 2,
+    "requests_waiting": 0
+  },
+  "persistedTotal": 47005,
+  "readPool": {
+    "requests_num": 5,
+    "requests_queued": 1,
+    "connections_num": 1,
+    "connections_ms": 19,
+    "requests_wait_ms": 19,
+    "usage_ms": 66,
+    "pool_min": 0,
+    "pool_max": 4,
+    "pool_size": 1,
+    "pool_available": 0,
+    "requests_waiting": 0
+  }
+}
