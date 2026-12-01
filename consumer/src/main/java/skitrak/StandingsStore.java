@@ -97,18 +97,7 @@ public final class StandingsStore implements AutoCloseable {
                 }
                 if(!fresh.isEmpty())insert.executeBatch();
             }
-            try(PreparedStatement update=db.prepareStatement("UPDATE totals SET feet=feet+? WHERE day_id=? AND skier=?");
-                PreparedStatement insert=db.prepareStatement("INSERT INTO totals(day_id,skier,feet) VALUES(?,?,?)")) {
-                for(Map.Entry<String,Map<String,Long>> day:deltas.entrySet()) {
-                    for(Map.Entry<String,Long> skier:day.getValue().entrySet()) {
-                        update.setLong(1,skier.getValue());update.setString(2,day.getKey());update.setString(3,skier.getKey());
-                        if(update.executeUpdate()==0) {
-                            insert.setString(1,day.getKey());insert.setString(2,skier.getKey());insert.setLong(3,skier.getValue());
-                            insert.executeUpdate();
-                        }
-                    }
-                }
-            }
+            applyDeltas(deltas);
             Map<String,String> snapshots=new HashMap<>(committed.snapshots);
             for(Map.Entry<String,String> day:before.entrySet()) {
                 String payload=publishIfChanged(day.getKey(),day.getValue(),lastTimestamp.get(day.getKey()));
@@ -125,6 +114,35 @@ public final class StandingsStore implements AutoCloseable {
         } finally {db.setAutoCommit(true);}
         metrics.record(freshSources,freshCount,committedAt,elapsedNanos);
         return applied;
+    }
+
+    private void applyDeltas(Map<String, Map<String, Long>> deltas) throws SQLException {
+        if (deltas.isEmpty()) return;
+
+        List<String> days = new ArrayList<>();
+        List<String> skiers = new ArrayList<>();
+        List<Long> feet = new ArrayList<>();
+        // Each (day, skier) appears once, after replay filtering and aggregation.
+        for (Map.Entry<String, Map<String, Long>> day : deltas.entrySet()) {
+            for (Map.Entry<String, Long> skier : day.getValue().entrySet()) {
+                days.add(day.getKey());
+                skiers.add(skier.getKey());
+                feet.add(skier.getValue());
+            }
+        }
+
+        try (PreparedStatement merge = db.prepareStatement(
+                "MERGE INTO totals AS t "
+                + "USING TABLE(day_id VARCHAR(16)=?, skier VARCHAR(16)=?, feet BIGINT=?) AS delta "
+                + "ON t.day_id=delta.day_id AND t.skier=delta.skier "
+                + "WHEN MATCHED THEN UPDATE SET feet=t.feet+delta.feet "
+                + "WHEN NOT MATCHED THEN INSERT (day_id,skier,feet) "
+                + "VALUES (delta.day_id,delta.skier,delta.feet)")) {
+            merge.setObject(1, days.toArray(String[]::new));
+            merge.setObject(2, skiers.toArray(String[]::new));
+            merge.setObject(3, feet.toArray(Long[]::new));
+            merge.executeUpdate();
+        }
     }
 
     // Bounded primary-key lookups avoid a separate SELECT/ResultSet for every delivery.
