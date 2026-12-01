@@ -1,0 +1,117 @@
+Checking EC2 to ALB
+{"status":"UP"}
+Checking leaderboard tunnel
+Checking analytics tunnel and writer count
+=== SkiTrak Client Part 2 ===
+Target: http://skitrak-alb-1256428710.us-west-2.elb.amazonaws.com/ski-servlet
+Total swipes: 500000
+Warmup threads: 32
+Main threads: 128
+Resorts / subscribers: 10
+
+Generated 500,000 swipes in 0.749 seconds
+Connecting leaderboard subscribers...
+All leaderboard subscribers connected.
+Consumer baseline: 11310077
+
+Starting warmup: 32 threads, 32,000 swipes
+Warmup complete: 13.391 seconds
+
+Starting main phase: 128 threads, 468,000 swipes
+Consumer caught up: 11,810,077 events; drain wait 34.202 seconds
+Consumer caught up: 2,000,001 events; drain wait 0.058 seconds
+
+=== Warmup Results ===
+Successful swipes: 32,000
+Failed swipes: 0
+HTTP attempts: 32,000
+Retries: 0
+Non-201 responses: 0
+I/O errors: 0
+Runtime: 13.391 seconds
+Throughput: 2,389.73 swipes/sec
+
+=== Main Results ===
+Successful swipes: 468,000
+Failed swipes: 0
+HTTP attempts: 468,000
+Retries: 0
+Non-201 responses: 0
+I/O errors: 0
+Runtime: 129.449 seconds
+Throughput: 3,615.32 swipes/sec
+
+=== Overall Ingest Results ===
+Successful swipes: 500,000
+Failed swipes: 0
+HTTP attempts: 500,000
+Retry attempts: 0
+Queue underflows: 0
+Events left in queue: 0
+Generation time: 0.749 seconds
+Warmup time: 13.391 seconds
+Main phase time: 129.449 seconds
+Ingest runtime: 142.847 seconds
+Wall-clock runtime before reporting/export: 178.940 seconds
+Ingest throughput, including warmup: 3,500.24 swipes/sec
+Throughput including setup and consumer wait: 2,794.23 swipes/sec
+HTTP: one shared HttpClient; connections reused internally.
+Physical HTTP connection counts: not exposed by this client API.
+
+=== WebSocket Results ===
+Resort 1: updates=132, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 263.931 ms
+Resort 2: updates=123, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 188.543 ms
+Resort 3: updates=130, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 185.515 ms
+Resort 4: updates=119, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 190.402 ms
+Resort 5: updates=113, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 189.193 ms
+Resort 6: updates=126, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 180.215 ms
+Resort 7: updates=120, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 190.899 ms
+Resort 8: updates=123, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 181.867 ms
+Resort 9: updates=127, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 187.283 ms
+Resort 10: updates=114, connections=1, reconnections=0, connection failures=0, invalid messages=0
+  Initial connection establishment: 177.942 ms
+Total leaderboard updates: 1,227
+Total WebSocket connections: 10
+Total WebSocket reconnections: 0
+WebSocket latency not measured: requires correlated timing.
+Consumer count verification does not verify final WebSocket delivery.
+
+=== HTTP Attempt Latency ===
+Recorded attempts: 500,000
+Includes retry attempts; excludes retry backoff.
+Status code 0 represents an attempt without an HTTP response.
+Mean: 33.818 ms
+Median: 32.390 ms
+p95: 59.206 ms
+p99: 87.434 ms
+Min: 2.002 ms
+Max: 303.402 ms
+
+=== Throughput Per Resort ===
+Resort 1: 49,924 successful swipes, 349.49 swipes/sec
+Resort 2: 49,922 successful swipes, 349.48 swipes/sec
+Resort 3: 49,972 successful swipes, 349.83 swipes/sec
+Resort 4: 50,046 successful swipes, 350.35 swipes/sec
+Resort 5: 50,389 successful swipes, 352.75 swipes/sec
+Resort 6: 49,892 successful swipes, 349.27 swipes/sec
+Resort 7: 49,786 successful swipes, 348.53 swipes/sec
+Resort 8: 50,158 successful swipes, 351.13 swipes/sec
+Resort 9: 49,788 successful swipes, 348.54 swipes/sec
+Resort 10: 50,123 successful swipes, 350.88 swipes/sec
+
+=== Saved Results ===
+Swipe CSV: /home/ec2-user/skitrak-loadgen/results/part2-128threads-1796109763301/swipes.csv
+Throughput CSV: /home/ec2-user/skitrak-loadgen/results/part2-128threads-1796109763301/throughput.csv
+GET /metrics -> 200
+{"skierStats":{"skierID":1,"totalRuns":20,"favoriteLift":24,"totalVertical":3768,"perResortDay":[{"resortID":1,"seasonID":2026,"dayID":301,"totalRuns":1,"totalVertical":70,"favoriteLift":33},{"resortID":1,"seasonID":2026,"dayID":302,"totalRuns":1,"totalVertical":296,"favoriteLift":37},{"resortID":2,"seasonID":2026,"dayID":304,"totalRuns":1,"totalVertical":383,"favoriteLift":5},{"resortID":4,"seasonID":2026,"dayID":301,"totalRuns":1,"totalVertical":200,"favoriteLift":24},{"resortID":4,"seasonID":2026,"dayID":302,"totalRuns":2,"totalVertical":191,"favoriteLift":8},{"resortID":5,"seasonID":2026,"dayID":301,"totalRuns":1,"totalVertical":213,"favoriteLift":32},{"resortID":6,"seasonID":2026,"dayID":301,"totalRuns":1,"totalVertical":70,"favoriteLift":33},{"resortID":7,"seasonID":2026,"dayID":301,"totalRuns":2,"totalVertical":313,"favoriteLift":23},{"resortID":7,"seasonID":2026,"dayID":302,"totalRuns":1,"totalVertical":70,"favoriteLift":33},{"resortID":7,"seasonID":2026,"dayID":303,"totalRuns":2,"totalVertical":469,"favoriteLift":24},{"resortID":7,"seasonID":2026,"dayID":304,"totalRuns":1,"totalVertical":296,"favoriteLift":37},{"resortID":8,"seasonID":2026,"dayID":303,"totalRuns":1,"totalVertical":273,"favoriteLift":4},{"resortID":8,"seasonID":2026,"dayID":304,"totalRuns":1,"totalVertical":200,"favoriteLift":24},{"resortID":9,"seasonID":2026,"dayID":303,"totalRuns":1,"totalVertical":63,"favoriteLift":36},{"resortID":9,"seasonID":2026,"dayID":304,"totalRuns":1,"totalVertical":344,"favoriteLift":3},{"resortID":10,"seasonID":2026,"dayID":303,"totalRuns":1,"totalVertical":213,"favoriteLift":17},{"resortID":10,"seasonID":2026,"dayID":304,"totalRuns":1,"totalVertical":104,"favoriteLift":7}]},"leaderboard":[{"skier_id":1359,"vertical":1587},{"skier_id":77497,"vertical":1424},{"skier_id":21460,"vertical":1397},{"skier_id":3542,"vertical":1364},{"skier_id":5770,"vertical":1359},{"skier_id":46033,"vertical":1323},{"skier_id":41270,"vertical":1313},{"skier_id":33215,"vertical":1298},{"skier_id":80450,"vertical":1298},{"skier_id":72851,"vertical":1282},{"skier_id":40842,"vertical":1276},{"skier_id":26408,"vertical":1272},{"skier_id":8691,"vertical":1213},{"skier_id":79866,"vertical":1203},{"skier_id":24125,"vertical":1195},{"skier_id":72632,"vertical":1192},{"skier_id":12568,"vertical":1190},{"skier_id":51798,"vertical":1186},{"skier_id":57798,"vertical":1186},{"skier_id":28572,"vertical":1185},{"skier_id":95126,"vertical":1178},{"skier_id":89658,"vertical":1175},{"skier_id":3952,"vertical":1171},{"skier_id":15395,"vertical":1169},{"skier_id":30715,"vertical":1169},{"skier_id":80255,"vertical":1160},{"skier_id":62143,"vertical":1138},{"skier_id":91920,"vertical":1131},{"skier_id":66441,"vertical":1118},{"skier_id":74914,"vertical":1118},{"skier_id":24515,"vertical":1117},{"skier_id":33393,"vertical":1113},{"skier_id":48103,"vertical":1111},{"skier_id":50574,"vertical":1111},{"skier_id":37783,"vertical":1107},{"skier_id":77859,"vertical":1106},{"skier_id":16060,"vertical":1103},{"skier_id":29503,"vertical":1098},{"skier_id":54232,"vertical":1096},{"skier_id":68669,"vertical":1093},{"skier_id":45094,"vertical":1091},{"skier_id":62390,"vertical":1084},{"skier_id":16550,"vertical":1083},{"skier_id":79409,"vertical":1079},{"skier_id":51888,"vertical":1078},{"skier_id":64966,"vertical":1078},{"skier_id":31400,"vertical":1073},{"skier_id":90184,"vertical":1073},{"skier_id":70985,"vertical":1072},{"skier_id":60885,"vertical":1069},{"skier_id":66028,"vertical":1068},{"skier_id":50887,"vertical":1065},{"skier_id":84204,"vertical":1062},{"skier_id":8692,"vertical":1061},{"skier_id":598,"vertical":1059},{"skier_id":47151,"vertical":1059},{"skier_id":64156,"vertical":1057},{"skier_id":12386,"vertical":1056},{"skier_id":80073,"vertical":1055},{"skier_id":96434,"vertical":1048},{"skier_id":70303,"vertical":1045},{"skier_id":69458,"vertical":1042},{"skier_id":78652,"vertical":1039},{"skier_id":39438,"vertical":1038},{"skier_id":25715,"vertical":1037},{"skier_id":88012,"vertical":1037},{"skier_id":26110,"vertical":1033},{"skier_id":49007,"vertical":1033},{"skier_id":56694,"vertical":1029},{"skier_id":10145,"vertical":1028},{"skier_id":64911,"vertical":1028},{"skier_id":49495,"vertical":1027},{"skier_id":52559,"vertical":1027},{"skier_id":95870,"vertical":1025},{"skier_id":96150,"vertical":1024},{"skier_id":62959,"vertical":1023},{"skier_id":80393,"vertical":1022},{"skier_id":54584,"vertical":1020},{"skier_id":18750,"vertical":1019},{"skier_id":81311,"vertical":1019},{"skier_id":94456,"vertical":1019},{"skier_id":18097,"vertical":1018},{"skier_id":39523,"vertical":1013},{"skier_id":71419,"vertical":1013},{"skier_id":43229,"vertical":1011},{"skier_id":58593,"vertical":1011},{"skier_id":45530,"vertical":1008},{"skier_id":82866,"vertical":1008},{"skier_id":67286,"vertical":1007},{"skier_id":1847,"vertical":1004},{"skier_id":71798,"vertical":1004},{"skier_id":99870,"vertical":1004},{"skier_id":61707,"vertical":1002},{"skier_id":90588,"vertical":1001},{"skier_id":42263,"vertical":994},{"skier_id":94542,"vertical":993},{"skier_id":70148,"vertical":992},{"skier_id":93341,"vertical":992},{"skier_id":57558,"vertical":990},{"skier_id":66983,"vertical":989}],"visitedResorts":[{"resort_id":9,"last_activity":"2026-12-01T07:21:55.637033+00:00"},{"resort_id":10,"last_activity":"2026-12-01T07:21:46.981047+00:00"},{"resort_id":8,"last_activity":"2026-12-01T07:21:07.699837+00:00"},{"resort_id":7,"last_activity":"2026-12-01T07:21:02.135462+00:00"},{"resort_id":2,"last_activity":"2026-12-01T07:20:55.229292+00:00"},{"resort_id":4,"last_activity":"2026-12-01T06:46:36.956135+00:00"},{"resort_id":1,"last_activity":"2026-12-01T06:46:26.794799+00:00"},{"resort_id":5,"last_activity":"2026-12-01T06:45:29.983361+00:00"},{"resort_id":6,"last_activity":"2026-12-01T06:44:29.028899+00:00"}],"activeSkiers":99316,"window":{"startTime":"2026-12-01T07:19:45.657000+00:00","endTime":"2026-12-01T07:22:45.505893+00:00"},"leaderboardScope":{"resortID":1,"seasonID":2026,"dayID":304},"swipesPerSecond":[{"bucket":"2026-12-01T07:19:45+00:00","runs":197},{"bucket":"2026-12-01T07:19:46+00:00","runs":1390},{"bucket":"2026-12-01T07:19:47+00:00","runs":2297},{"bucket":"2026-12-01T07:19:48+00:00","runs":2443},{"bucket":"2026-12-01T07:19:49+00:00","runs":2135},{"bucket":"2026-12-01T07:19:50+00:00","runs":2220},{"bucket":"2026-12-01T07:19:51+00:00","runs":2362},{"bucket":"2026-12-01T07:19:52+00:00","runs":2353},{"bucket":"2026-12-01T07:19:53+00:00","runs":2401},{"bucket":"2026-12-01T07:19:54+00:00","runs":2747},{"bucket":"2026-12-01T07:19:55+00:00","runs":2787},{"bucket":"2026-12-01T07:19:56+00:00","runs":2902},{"bucket":"2026-12-01T07:19:57+00:00","runs":2893},{"bucket":"2026-12-01T07:19:58+00:00","runs":2823},{"bucket":"2026-12-01T07:19:59+00:00","runs":3082},{"bucket":"2026-12-01T07:20:00+00:00","runs":2151},{"bucket":"2026-12-01T07:20:01+00:00","runs":1398},{"bucket":"2026-12-01T07:20:02+00:00","runs":1500},{"bucket":"2026-12-01T07:20:03+00:00","runs":2132},{"bucket":"2026-12-01T07:20:04+00:00","runs":3080},{"bucket":"2026-12-01T07:20:05+00:00","runs":3244},{"bucket":"2026-12-01T07:20:06+00:00","runs":3128},{"bucket":"2026-12-01T07:20:07+00:00","runs":3237},{"bucket":"2026-12-01T07:20:08+00:00","runs":3836},{"bucket":"2026-12-01T07:20:09+00:00","runs":3745},{"bucket":"2026-12-01T07:20:10+00:00","runs":3777},{"bucket":"2026-12-01T07:20:11+00:00","runs":3451},{"bucket":"2026-12-01T07:20:12+00:00","runs":3860},{"bucket":"2026-12-01T07:20:13+00:00","runs":3867},{"bucket":"2026-12-01T07:20:14+00:00","runs":3692},{"bucket":"2026-12-01T07:20:15+00:00","runs":3543},{"bucket":"2026-12-01T07:20:16+00:00","runs":3631},{"bucket":"2026-12-01T07:20:17+00:00","runs":3167},{"bucket":"2026-12-01T07:20:18+00:00","runs":2889},{"bucket":"2026-12-01T07:20:19+00:00","runs":3036},{"bucket":"2026-12-01T07:20:20+00:00","runs":2978},{"bucket":"2026-12-01T07:20:21+00:00","runs":3270},{"bucket":"2026-12-01T07:20:22+00:00","runs":3889},{"bucket":"2026-12-01T07:20:23+00:00","runs":3685},{"bucket":"2026-12-01T07:20:24+00:00","runs":3965},{"bucket":"2026-12-01T07:20:25+00:00","runs":4017},{"bucket":"2026-12-01T07:20:26+00:00","runs":3610},{"bucket":"2026-12-01T07:20:27+00:00","runs":4052},{"bucket":"2026-12-01T07:20:28+00:00","runs":3861},{"bucket":"2026-12-01T07:20:29+00:00","runs":3822},{"bucket":"2026-12-01T07:20:30+00:00","runs":3912},{"bucket":"2026-12-01T07:20:31+00:00","runs":3156},{"bucket":"2026-12-01T07:20:32+00:00","runs":3135},{"bucket":"2026-12-01T07:20:33+00:00","runs":3238},{"bucket":"2026-12-01T07:20:34+00:00","runs":3382},{"bucket":"2026-12-01T07:20:35+00:00","runs":3903},{"bucket":"2026-12-01T07:20:36+00:00","runs":3711},{"bucket":"2026-12-01T07:20:37+00:00","runs":3892},{"bucket":"2026-12-01T07:20:38+00:00","runs":4059},{"bucket":"2026-12-01T07:20:39+00:00","runs":3719},{"bucket":"2026-12-01T07:20:40+00:00","runs":3794},{"bucket":"2026-12-01T07:20:41+00:00","runs":4028},{"bucket":"2026-12-01T07:20:42+00:00","runs":3673},{"bucket":"2026-12-01T07:20:43+00:00","runs":3545},{"bucket":"2026-12-01T07:20:44+00:00","runs":3916},{"bucket":"2026-12-01T07:20:45+00:00","runs":2384},{"bucket":"2026-12-01T07:20:46+00:00","runs":3429},{"bucket":"2026-12-01T07:20:47+00:00","runs":2966},{"bucket":"2026-12-01T07:20:48+00:00","runs":3338},{"bucket":"2026-12-01T07:20:49+00:00","runs":3802},{"bucket":"2026-12-01T07:20:50+00:00","runs":4017},{"bucket":"2026-12-01T07:20:51+00:00","runs":3850},{"bucket":"2026-12-01T07:20:52+00:00","runs":4049},{"bucket":"2026-12-01T07:20:53+00:00","runs":4106},{"bucket":"2026-12-01T07:20:54+00:00","runs":4115},{"bucket":"2026-12-01T07:20:55+00:00","runs":4160},{"bucket":"2026-12-01T07:20:56+00:00","runs":4070},{"bucket":"2026-12-01T07:20:57+00:00","runs":4110},{"bucket":"2026-12-01T07:20:58+00:00","runs":3875},{"bucket":"2026-12-01T07:20:59+00:00","runs":3190},{"bucket":"2026-12-01T07:21:00+00:00","runs":2915},{"bucket":"2026-12-01T07:21:01+00:00","runs":2517},{"bucket":"2026-12-01T07:21:02+00:00","runs":2821},{"bucket":"2026-12-01T07:21:03+00:00","runs":3968},{"bucket":"2026-12-01T07:21:04+00:00","runs":4235},{"bucket":"2026-12-01T07:21:05+00:00","runs":3713},{"bucket":"2026-12-01T07:21:06+00:00","runs":4192},{"bucket":"2026-12-01T07:21:07+00:00","runs":4253},{"bucket":"2026-12-01T07:21:08+00:00","runs":4977},{"bucket":"2026-12-01T07:21:09+00:00","runs":3745},{"bucket":"2026-12-01T07:21:10+00:00","runs":3675},{"bucket":"2026-12-01T07:21:11+00:00","runs":4761},{"bucket":"2026-12-01T07:21:12+00:00","runs":3317},{"bucket":"2026-12-01T07:21:13+00:00","runs":2827},{"bucket":"2026-12-01T07:21:14+00:00","runs":3516},{"bucket":"2026-12-01T07:21:15+00:00","runs":3364},{"bucket":"2026-12-01T07:21:16+00:00","runs":3231},{"bucket":"2026-12-01T07:21:17+00:00","runs":3825},{"bucket":"2026-12-01T07:21:18+00:00","runs":4065},{"bucket":"2026-12-01T07:21:19+00:00","runs":3998},{"bucket":"2026-12-01T07:21:20+00:00","runs":3724},{"bucket":"2026-12-01T07:21:21+00:00","runs":3739},{"bucket":"2026-12-01T07:21:22+00:00","runs":3884},{"bucket":"2026-12-01T07:21:23+00:00","runs":3941},{"bucket":"2026-12-01T07:21:24+00:00","runs":3957},{"bucket":"2026-12-01T07:21:25+00:00","runs":3999},{"bucket":"2026-12-01T07:21:26+00:00","runs":3437},{"bucket":"2026-12-01T07:21:27+00:00","runs":2997},{"bucket":"2026-12-01T07:21:28+00:00","runs":3181},{"bucket":"2026-12-01T07:21:29+00:00","runs":3340},{"bucket":"2026-12-01T07:21:30+00:00","runs":3688},{"bucket":"2026-12-01T07:21:31+00:00","runs":3979},{"bucket":"2026-12-01T07:21:32+00:00","runs":3786},{"bucket":"2026-12-01T07:21:33+00:00","runs":3920},{"bucket":"2026-12-01T07:21:34+00:00","runs":4030},{"bucket":"2026-12-01T07:21:35+00:00","runs":4025},{"bucket":"2026-12-01T07:21:36+00:00","runs":3944},{"bucket":"2026-12-01T07:21:37+00:00","runs":3872},{"bucket":"2026-12-01T07:21:38+00:00","runs":3814},{"bucket":"2026-12-01T07:21:39+00:00","runs":3611},{"bucket":"2026-12-01T07:21:40+00:00","runs":2847},{"bucket":"2026-12-01T07:21:41+00:00","runs":3324},{"bucket":"2026-12-01T07:21:42+00:00","runs":3480},{"bucket":"2026-12-01T07:21:43+00:00","runs":3807},{"bucket":"2026-12-01T07:21:44+00:00","runs":3701},{"bucket":"2026-12-01T07:21:45+00:00","runs":3828},{"bucket":"2026-12-01T07:21:46+00:00","runs":3808},{"bucket":"2026-12-01T07:21:47+00:00","runs":3990},{"bucket":"2026-12-01T07:21:48+00:00","runs":4131},{"bucket":"2026-12-01T07:21:49+00:00","runs":3991},{"bucket":"2026-12-01T07:21:50+00:00","runs":3983},{"bucket":"2026-12-01T07:21:51+00:00","runs":3984},{"bucket":"2026-12-01T07:21:52+00:00","runs":3799},{"bucket":"2026-12-01T07:21:53+00:00","runs":3133},{"bucket":"2026-12-01T07:21:54+00:00","runs":3387},{"bucket":"2026-12-01T07:21:55+00:00","runs":3196},{"bucket":"2026-12-01T07:21:56+00:00","runs":3356},{"bucket":"2026-12-01T07:21:57+00:00","runs":3908},{"bucket":"2026-12-01T07:21:58+00:00","runs":4186},{"bucket":"2026-12-01T07:21:59+00:00","runs":4061},{"bucket":"2026-12-01T07:22:00+00:00","runs":3880},{"bucket":"2026-12-01T07:22:01+00:00","runs":2432},{"bucket":"2026-12-01T07:22:02+00:00","runs":3308},{"bucket":"2026-12-01T07:22:03+00:00","runs":4039},{"bucket":"2026-12-01T07:22:04+00:00","runs":4722},{"bucket":"2026-12-01T07:22:05+00:00","runs":4672},{"bucket":"2026-12-01T07:22:06+00:00","runs":4740},{"bucket":"2026-12-01T07:22:07+00:00","runs":3427},{"bucket":"2026-12-01T07:22:08+00:00","runs":1028}],"swipesPerMinute":[{"bucket":"2026-12-01T07:19:00+00:00","runs":35032},{"bucket":"2026-12-01T07:20:00+00:00","runs":210037},{"bucket":"2026-12-01T07:21:00+00:00","runs":222683},{"bucket":"2026-12-01T07:22:00+00:00","runs":32248}],"mostActiveSkiers":[{"skier_id":19256,"vertical":9654},{"skier_id":36230,"vertical":9552},{"skier_id":58896,"vertical":9284},{"skier_id":12189,"vertical":9283},{"skier_id":78647,"vertical":9280},{"skier_id":36776,"vertical":9278},{"skier_id":1395,"vertical":9256},{"skier_id":33157,"vertical":9221},{"skier_id":17673,"vertical":9212},{"skier_id":66645,"vertical":9208},{"skier_id":1935,"vertical":9183},{"skier_id":56939,"vertical":9169},{"skier_id":43047,"vertical":9135},{"skier_id":51717,"vertical":9110},{"skier_id":7600,"vertical":8991},{"skier_id":45387,"vertical":8988},{"skier_id":83292,"vertical":8972},{"skier_id":33632,"vertical":8941},{"skier_id":21029,"vertical":8923},{"skier_id":82473,"vertical":8904},{"skier_id":37880,"vertical":8885},{"skier_id":46071,"vertical":8836},{"skier_id":7357,"vertical":8832},{"skier_id":15975,"vertical":8815},{"skier_id":60661,"vertical":8786},{"skier_id":71088,"vertical":8759},{"skier_id":22072,"vertical":8755},{"skier_id":85136,"vertical":8750},{"skier_id":87011,"vertical":8744},{"skier_id":84843,"vertical":8738},{"skier_id":57369,"vertical":8731},{"skier_id":87025,"vertical":8720},{"skier_id":79856,"vertical":8714},{"skier_id":30120,"vertical":8693},{"skier_id":99613,"vertical":8693},{"skier_id":2384,"vertical":8682},{"skier_id":85828,"vertical":8678},{"skier_id":69098,"vertical":8674},{"skier_id":96224,"vertical":8670},{"skier_id":85649,"vertical":8666},{"skier_id":19227,"vertical":8663},{"skier_id":9631,"vertical":8657},{"skier_id":91411,"vertical":8651},{"skier_id":49165,"vertical":8627},{"skier_id":86729,"vertical":8627},{"skier_id":76834,"vertical":8610},{"skier_id":97189,"vertical":8608},{"skier_id":82009,"vertical":8599},{"skier_id":11702,"vertical":8593},{"skier_id":91144,"vertical":8585},{"skier_id":41732,"vertical":8583},{"skier_id":37096,"vertical":8581},{"skier_id":10025,"vertical":8572},{"skier_id":25898,"vertical":8566},{"skier_id":13582,"vertical":8543},{"skier_id":75669,"vertical":8543},{"skier_id":91775,"vertical":8528},{"skier_id":26408,"vertical":8516},{"skier_id":40834,"vertical":8516},{"skier_id":64889,"vertical":8508},{"skier_id":65569,"vertical":8505},{"skier_id":35494,"vertical":8501},{"skier_id":24119,"vertical":8497},{"skier_id":68994,"vertical":8487},{"skier_id":733,"vertical":8483},{"skier_id":37878,"vertical":8470},{"skier_id":47428,"vertical":8470},{"skier_id":63791,"vertical":8467},{"skier_id":41925,"vertical":8461},{"skier_id":27349,"vertical":8455},{"skier_id":36558,"vertical":8455},{"skier_id":70444,"vertical":8452},{"skier_id":59343,"vertical":8449},{"skier_id":90013,"vertical":8440},{"skier_id":11227,"vertical":8428},{"skier_id":85310,"vertical":8428},{"skier_id":25493,"vertical":8416},{"skier_id":67045,"vertical":8409},{"skier_id":98229,"vertical":8407},{"skier_id":43002,"vertical":8405},{"skier_id":24206,"vertical":8399},{"skier_id":9753,"vertical":8397},{"skier_id":23414,"vertical":8395},{"skier_id":86470,"vertical":8381},{"skier_id":74427,"vertical":8372},{"skier_id":50353,"vertical":8371},{"skier_id":22628,"vertical":8366},{"skier_id":23166,"vertical":8365},{"skier_id":39919,"vertical":8357},{"skier_id":37848,"vertical":8354},{"skier_id":79624,"vertical":8352},{"skier_id":16443,"vertical":8348},{"skier_id":41481,"vertical":8347},{"skier_id":2832,"vertical":8336},{"skier_id":39816,"vertical":8329},{"skier_id":78987,"vertical":8323},{"skier_id":13184,"vertical":8315},{"skier_id":87745,"vertical":8310},{"skier_id":72960,"vertical":8309},{"skier_id":36554,"vertical":8301}],"mostActiveResorts":[{"resort_id":7,"runs":200449},{"resort_id":5,"runs":200442},{"resort_id":1,"runs":200162},{"resort_id":8,"runs":200126},{"resort_id":10,"runs":200108},{"resort_id":3,"runs":199973},{"resort_id":4,"runs":199907},{"resort_id":9,"runs":199818},{"resort_id":6,"runs":199651},{"resort_id":2,"runs":199365}],"participationByDays":[{"active_days":2,"skiers":31},{"active_days":3,"skiers":2636},{"active_days":4,"skiers":97332},{"active_days":5,"skiers":1}],"persistedTotal":2000001,"queryMs":{"skierStats":45.542,"leaderboard":8.486,"visitedResorts":9.577,"activeSkiers":551.087}}
+
+RUN COMPLETE: All 500,000 swipes accounted for; consumer count verified.

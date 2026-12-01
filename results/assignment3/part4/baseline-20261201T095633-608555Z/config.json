@@ -1,0 +1,15 @@
+{
+  "profile": "baseline",
+  "events": 500000,
+  "warmup": 32000,
+  "targetRate": 0,
+  "threads": 128,
+  "resorts": 10,
+  "season": 2026,
+  "day": 31,
+  "batch": 1000,
+  "flushMs": 100,
+  "amqpReaders": 10,
+  "dbWriters": 10,
+  "sampleIntervalSeconds": 5
+}

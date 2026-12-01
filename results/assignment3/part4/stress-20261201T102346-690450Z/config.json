@@ -1,0 +1,15 @@
+{
+  "profile": "stress",
+  "events": 1000000,
+  "warmup": 32000,
+  "targetRate": 0,
+  "threads": 32,
+  "resorts": 10,
+  "season": 2026,
+  "day": 32,
+  "batch": 500,
+  "flushMs": 100,
+  "amqpReaders": 2,
+  "dbWriters": 2,
+  "sampleIntervalSeconds": 5
+}

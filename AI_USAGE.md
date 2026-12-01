@@ -18,6 +18,16 @@ I used ChatGPT and Codex to help draft the PostgreSQL schema and write-behind co
 
 The fastest short batch trial used a 1,000-ride cap and a 100 ms flush interval. It reached 4,328.44 persisted rides/s with a 14.010 ms p95 batch write. At the same flush interval, a 500-ride cap reached 4,119.84 rides/s with a 9.061 ms p95. I used 500 for the longer runs because giving up about 4.8% of peak trial throughput reduced p95 batch write time by about 35%. A skier who reads stats immediately after a successful POST can still see the previous total while the analytics writer catches up. [Batch trials](results/assignment3/part2/)
 
+## What the AI got wrong
+
+On 1 December I asked an assistant why my throughput was far below a classmate's. It diagnosed the problem confidently and was wrong twice, in two different ways.
+
+**The wrong bottleneck.** My run showed a peak resort-queue depth of 134,358 and a p99 batch write of 768 ms. The assistant attributed this to `CONSUMER_BATCH_SIZE=200`, reasoning that ten resort coordinators each holding one batch caps unacknowledged messages at 2,000. The arithmetic was right and the mechanism is real, but it was not what I was looking at. The actual cause was that my Mac's filesystem had reached 100%, with 42 MB free of 460 GB. Reclaiming space and changing nothing else moved the same configuration to a p99 of 68.2 ms and a peak depth of 126. The batch size did matter, but it was worth 4.2% of throughput and a 2.8× better p99, not two orders of magnitude of backlog. What made this hard to catch is that the failure was silent: zero errors, zero retries, zero dead letters, and the load test still reported PASS. I now check host disk headroom before a run alongside queue drain and service health.
+
+**An experiment that could not support its conclusion.** The assistant then told me that raising the client from 32 to 128 threads *reduced* throughput, and offered it as evidence of saturation. That run was taken while the disk was full, and it had changed the writer batch size and pool sizes at the same time as the thread count, so it could not separate the two. I had it re-run with the database truncated and only the thread count varied. Throughput went from 5,163 to 5,220 swipes/s — flat, within run-to-run variation — while implied service time went from 6.2 ms to 24.5 ms, almost exactly 4×. That is the better result and the correct form of the Little's Law argument: throughput is pinned, so added concurrency converts entirely into queueing delay. The original claim that more threads made things slower was an artifact of the full disk.
+
+The general lesson I took is that a confident mechanical explanation is not evidence. Both of the assistant's claims were internally coherent and both named real mechanisms; they were still wrong about my system, and only controlled re-runs settled it. [Bottleneck analysis](docs/Part4_Bottleneck_Analysis.md)
+
 ---
 
 # AI usage reflection - SkiTrak Assignment 2

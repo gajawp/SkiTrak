@@ -1,0 +1,113 @@
+{
+  "events": 500000,
+  "persistedBefore": 9057409,
+  "persistedAfter": 9557409,
+  "hotBefore": 9057405,
+  "hotAfter": 9557405,
+  "ingestStartEpoch": 1796118996.628,
+  "ingestSeconds": 126.055,
+  "lastWriteEpoch": 1796119122.865421,
+  "ingestToLastWriteSeconds": 126.237,
+  "persistedSwipesPerSecond": 3960.79,
+  "committedBatches": 10830,
+  "writeIntervals": [
+    {
+      "fromSeconds": 0.0,
+      "toSeconds": 12.624,
+      "rides": 42521,
+      "batchCount": 1139,
+      "persistedSwipesPerSecond": 3368.34,
+      "p95BatchWriteMs": 168.047
+    },
+    {
+      "fromSeconds": 12.624,
+      "toSeconds": 25.247,
+      "rides": 47541,
+      "batchCount": 1060,
+      "persistedSwipesPerSecond": 3766.0,
+      "p95BatchWriteMs": 137.338
+    },
+    {
+      "fromSeconds": 25.247,
+      "toSeconds": 37.871,
+      "rides": 54848,
+      "batchCount": 1098,
+      "persistedSwipesPerSecond": 4344.83,
+      "p95BatchWriteMs": 380.461
+    },
+    {
+      "fromSeconds": 37.871,
+      "toSeconds": 50.495,
+      "rides": 57726,
+      "batchCount": 1105,
+      "persistedSwipesPerSecond": 4572.81,
+      "p95BatchWriteMs": 367.482
+    },
+    {
+      "fromSeconds": 50.495,
+      "toSeconds": 63.119,
+      "rides": 58713,
+      "batchCount": 1084,
+      "persistedSwipesPerSecond": 4651.0,
+      "p95BatchWriteMs": 361.85
+    },
+    {
+      "fromSeconds": 63.119,
+      "toSeconds": 75.742,
+      "rides": 52992,
+      "batchCount": 1036,
+      "persistedSwipesPerSecond": 4197.8,
+      "p95BatchWriteMs": 397.411
+    },
+    {
+      "fromSeconds": 75.742,
+      "toSeconds": 88.366,
+      "rides": 53031,
+      "batchCount": 1144,
+      "persistedSwipesPerSecond": 4200.89,
+      "p95BatchWriteMs": 259.192
+    },
+    {
+      "fromSeconds": 88.366,
+      "toSeconds": 100.99,
+      "rides": 39980,
+      "batchCount": 963,
+      "persistedSwipesPerSecond": 3167.05,
+      "p95BatchWriteMs": 321.322
+    },
+    {
+      "fromSeconds": 100.99,
+      "toSeconds": 113.614,
+      "rides": 45074,
+      "batchCount": 1124,
+      "persistedSwipesPerSecond": 3570.57,
+      "p95BatchWriteMs": 314.039
+    },
+    {
+      "fromSeconds": 113.614,
+      "toSeconds": 126.237,
+      "rides": 47574,
+      "batchCount": 1077,
+      "persistedSwipesPerSecond": 3768.61,
+      "p95BatchWriteMs": 233.488
+    }
+  ],
+  "successfulBatchWriteMs": {
+    "p50": 22.191,
+    "p95": 299.913,
+    "p99": 665.291
+  },
+  "databaseRetries": 0,
+  "newDeadLetters": 0,
+  "samples": 29,
+  "missedSamples": 0,
+  "peakSampledAnalyticsDepth": 6752,
+  "peakSampledResortDepth": 137090,
+  "finalQueueDepths": {
+    "analytics": 0,
+    "resorts": 0
+  },
+  "peakSampledDbCpuPercent": 100.79,
+  "peakSampledDbMemoryMiB": 1132.54,
+  "swipesInMetricsWindow": 500000
+}
