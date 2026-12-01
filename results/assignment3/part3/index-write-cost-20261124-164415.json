@@ -1,0 +1,55 @@
+{
+  "rows": 20000,
+  "batch": 500,
+  "trials": [
+    {
+      "secondaryIndexes": true,
+      "seconds": 0.361623,
+      "indexBytes": 3702784,
+      "rowsPerSecond": 55306.15,
+      "pair": 1
+    },
+    {
+      "secondaryIndexes": false,
+      "seconds": 0.314571,
+      "indexBytes": 1785856,
+      "rowsPerSecond": 63578.74,
+      "pair": 1
+    },
+    {
+      "secondaryIndexes": false,
+      "seconds": 0.315904,
+      "indexBytes": 1785856,
+      "rowsPerSecond": 63310.36,
+      "pair": 2
+    },
+    {
+      "secondaryIndexes": true,
+      "seconds": 0.366531,
+      "indexBytes": 3702784,
+      "rowsPerSecond": 54565.67,
+      "pair": 2
+    },
+    {
+      "secondaryIndexes": true,
+      "seconds": 0.355256,
+      "indexBytes": 3702784,
+      "rowsPerSecond": 56297.42,
+      "pair": 3
+    },
+    {
+      "secondaryIndexes": false,
+      "seconds": 0.324712,
+      "indexBytes": 1785856,
+      "rowsPerSecond": 61592.97,
+      "pair": 3
+    }
+  ],
+  "summary": {
+    "medianSecondsWithSecondaryIndexes": 0.361623,
+    "medianSecondsPrimaryKeysOnly": 0.315904,
+    "elapsedTimeChangePercent": 14.47,
+    "medianIndexBytesWithSecondaryIndexes": 3702784,
+    "medianIndexBytesPrimaryKeysOnly": 1785856
+  }
+}

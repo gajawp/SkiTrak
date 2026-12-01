@@ -1,0 +1,41 @@
+{
+  "eventId": "87ca7bcf-6bd0-4e1c-a4b1-6b178fb6dbf8",
+  "postStatus": 201,
+  "before": {
+    "persistedTotal": 77005,
+    "fresh": 0,
+    "committedBatches": 0
+  },
+  "after": {
+    "persistedTotal": 77005,
+    "fresh": 0,
+    "committedBatches": 1
+  },
+  "rowsBefore": [
+    {
+      "skier_id": 17001,
+      "resort_id": 1,
+      "season_id": 2026,
+      "day_id": 1,
+      "lift_id": 2,
+      "minute": 10,
+      "vertical": 74,
+      "day_runs": 1,
+      "day_vertical": 74
+    }
+  ],
+  "rowsAfter": [
+    {
+      "skier_id": 17001,
+      "resort_id": 1,
+      "season_id": 2026,
+      "day_id": 1,
+      "lift_id": 2,
+      "minute": 10,
+      "vertical": 74,
+      "day_runs": 1,
+      "day_vertical": 74
+    }
+  ],
+  "passed": true
+}

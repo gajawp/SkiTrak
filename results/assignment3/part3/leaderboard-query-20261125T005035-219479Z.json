@@ -1,0 +1,709 @@
+{
+  "resort": 1,
+  "season": 2026,
+  "day": 23,
+  "limit": 100,
+  "warmupPerQuery": 1,
+  "timedPairs": 10,
+  "matchedRows": 100,
+  "ranking": [
+    {
+      "skier_id": 86559,
+      "vertical": 571
+    },
+    {
+      "skier_id": 67183,
+      "vertical": 568
+    },
+    {
+      "skier_id": 95415,
+      "vertical": 546
+    },
+    {
+      "skier_id": 76432,
+      "vertical": 510
+    },
+    {
+      "skier_id": 96925,
+      "vertical": 488
+    },
+    {
+      "skier_id": 47423,
+      "vertical": 436
+    },
+    {
+      "skier_id": 91371,
+      "vertical": 423
+    },
+    {
+      "skier_id": 77382,
+      "vertical": 400
+    },
+    {
+      "skier_id": 2392,
+      "vertical": 397
+    },
+    {
+      "skier_id": 2773,
+      "vertical": 397
+    },
+    {
+      "skier_id": 3370,
+      "vertical": 397
+    },
+    {
+      "skier_id": 7915,
+      "vertical": 397
+    },
+    {
+      "skier_id": 13602,
+      "vertical": 397
+    },
+    {
+      "skier_id": 14386,
+      "vertical": 397
+    },
+    {
+      "skier_id": 19054,
+      "vertical": 397
+    },
+    {
+      "skier_id": 19394,
+      "vertical": 397
+    },
+    {
+      "skier_id": 19919,
+      "vertical": 397
+    },
+    {
+      "skier_id": 19997,
+      "vertical": 397
+    },
+    {
+      "skier_id": 21339,
+      "vertical": 397
+    },
+    {
+      "skier_id": 24986,
+      "vertical": 397
+    },
+    {
+      "skier_id": 33269,
+      "vertical": 397
+    },
+    {
+      "skier_id": 36564,
+      "vertical": 397
+    },
+    {
+      "skier_id": 36762,
+      "vertical": 397
+    },
+    {
+      "skier_id": 36844,
+      "vertical": 397
+    },
+    {
+      "skier_id": 53559,
+      "vertical": 397
+    },
+    {
+      "skier_id": 55309,
+      "vertical": 397
+    },
+    {
+      "skier_id": 59591,
+      "vertical": 397
+    },
+    {
+      "skier_id": 61203,
+      "vertical": 397
+    },
+    {
+      "skier_id": 64249,
+      "vertical": 397
+    },
+    {
+      "skier_id": 65678,
+      "vertical": 397
+    },
+    {
+      "skier_id": 66928,
+      "vertical": 397
+    },
+    {
+      "skier_id": 69095,
+      "vertical": 397
+    },
+    {
+      "skier_id": 71833,
+      "vertical": 397
+    },
+    {
+      "skier_id": 71869,
+      "vertical": 397
+    },
+    {
+      "skier_id": 72120,
+      "vertical": 397
+    },
+    {
+      "skier_id": 74144,
+      "vertical": 397
+    },
+    {
+      "skier_id": 75125,
+      "vertical": 397
+    },
+    {
+      "skier_id": 75970,
+      "vertical": 397
+    },
+    {
+      "skier_id": 76075,
+      "vertical": 397
+    },
+    {
+      "skier_id": 78677,
+      "vertical": 397
+    },
+    {
+      "skier_id": 80695,
+      "vertical": 397
+    },
+    {
+      "skier_id": 87167,
+      "vertical": 397
+    },
+    {
+      "skier_id": 93293,
+      "vertical": 397
+    },
+    {
+      "skier_id": 94324,
+      "vertical": 397
+    },
+    {
+      "skier_id": 95640,
+      "vertical": 397
+    },
+    {
+      "skier_id": 4300,
+      "vertical": 383
+    },
+    {
+      "skier_id": 5390,
+      "vertical": 383
+    },
+    {
+      "skier_id": 9906,
+      "vertical": 383
+    },
+    {
+      "skier_id": 10478,
+      "vertical": 383
+    },
+    {
+      "skier_id": 16924,
+      "vertical": 383
+    },
+    {
+      "skier_id": 20789,
+      "vertical": 383
+    },
+    {
+      "skier_id": 21038,
+      "vertical": 383
+    },
+    {
+      "skier_id": 22004,
+      "vertical": 383
+    },
+    {
+      "skier_id": 22066,
+      "vertical": 383
+    },
+    {
+      "skier_id": 23475,
+      "vertical": 383
+    },
+    {
+      "skier_id": 25282,
+      "vertical": 383
+    },
+    {
+      "skier_id": 30532,
+      "vertical": 383
+    },
+    {
+      "skier_id": 31406,
+      "vertical": 383
+    },
+    {
+      "skier_id": 35197,
+      "vertical": 383
+    },
+    {
+      "skier_id": 36566,
+      "vertical": 383
+    },
+    {
+      "skier_id": 40022,
+      "vertical": 383
+    },
+    {
+      "skier_id": 40375,
+      "vertical": 383
+    },
+    {
+      "skier_id": 41295,
+      "vertical": 383
+    },
+    {
+      "skier_id": 42680,
+      "vertical": 383
+    },
+    {
+      "skier_id": 47335,
+      "vertical": 383
+    },
+    {
+      "skier_id": 48101,
+      "vertical": 383
+    },
+    {
+      "skier_id": 48481,
+      "vertical": 383
+    },
+    {
+      "skier_id": 58123,
+      "vertical": 383
+    },
+    {
+      "skier_id": 62335,
+      "vertical": 383
+    },
+    {
+      "skier_id": 64053,
+      "vertical": 383
+    },
+    {
+      "skier_id": 64805,
+      "vertical": 383
+    },
+    {
+      "skier_id": 66275,
+      "vertical": 383
+    },
+    {
+      "skier_id": 67562,
+      "vertical": 383
+    },
+    {
+      "skier_id": 70001,
+      "vertical": 383
+    },
+    {
+      "skier_id": 71502,
+      "vertical": 383
+    },
+    {
+      "skier_id": 73376,
+      "vertical": 383
+    },
+    {
+      "skier_id": 77372,
+      "vertical": 383
+    },
+    {
+      "skier_id": 80925,
+      "vertical": 383
+    },
+    {
+      "skier_id": 81246,
+      "vertical": 383
+    },
+    {
+      "skier_id": 84310,
+      "vertical": 383
+    },
+    {
+      "skier_id": 93555,
+      "vertical": 383
+    },
+    {
+      "skier_id": 98043,
+      "vertical": 383
+    },
+    {
+      "skier_id": 99154,
+      "vertical": 383
+    },
+    {
+      "skier_id": 494,
+      "vertical": 374
+    },
+    {
+      "skier_id": 1057,
+      "vertical": 374
+    },
+    {
+      "skier_id": 1771,
+      "vertical": 374
+    },
+    {
+      "skier_id": 4436,
+      "vertical": 374
+    },
+    {
+      "skier_id": 4831,
+      "vertical": 374
+    },
+    {
+      "skier_id": 6920,
+      "vertical": 374
+    },
+    {
+      "skier_id": 13597,
+      "vertical": 374
+    },
+    {
+      "skier_id": 15640,
+      "vertical": 374
+    },
+    {
+      "skier_id": 20075,
+      "vertical": 374
+    },
+    {
+      "skier_id": 23232,
+      "vertical": 374
+    },
+    {
+      "skier_id": 24690,
+      "vertical": 374
+    },
+    {
+      "skier_id": 28897,
+      "vertical": 374
+    },
+    {
+      "skier_id": 29274,
+      "vertical": 374
+    },
+    {
+      "skier_id": 31976,
+      "vertical": 374
+    },
+    {
+      "skier_id": 41305,
+      "vertical": 374
+    },
+    {
+      "skier_id": 44647,
+      "vertical": 374
+    },
+    {
+      "skier_id": 45315,
+      "vertical": 374
+    }
+  ],
+  "queries": {
+    "raw": {
+      "sql": "/* skitrak_board_raw */ SELECT skier_id, sum(vertical)::bigint AS vertical\n              FROM swipe WHERE resort_id=%s AND season_id=%s AND day_id=%s\n              GROUP BY skier_id ORDER BY vertical DESC, skier_id LIMIT %s",
+      "clientMs": [
+        3.754041,
+        3.45225,
+        3.478125,
+        3.0455,
+        3.1215,
+        2.902125,
+        3.134042,
+        2.982834,
+        2.716084,
+        2.9715
+      ],
+      "medianClientMs": 3.0835,
+      "genericPlansBeforeExplain": 6,
+      "customPlansBeforeExplain": 5,
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 2214.32,
+          "Total Cost": 2214.59,
+          "Plan Rows": 110,
+          "Plan Width": 12,
+          "Actual Startup Time": 2.658,
+          "Actual Total Time": 2.666,
+          "Actual Rows": 100,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 795,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Shared I/O Read Time": 0.0,
+          "Shared I/O Write Time": 0.0,
+          "Local I/O Read Time": 0.0,
+          "Local I/O Write Time": 0.0,
+          "Temp I/O Read Time": 0.0,
+          "Temp I/O Write Time": 0.0,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 2214.32,
+              "Total Cost": 2217.05,
+              "Plan Rows": 1095,
+              "Plan Width": 12,
+              "Actual Startup Time": 2.658,
+              "Actual Total Time": 2.661,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Sort Key": [
+                "(sum(vertical)) DESC",
+                "skier_id"
+              ],
+              "Sort Method": "top-N heapsort",
+              "Sort Space Used": 31,
+              "Sort Space Type": "Memory",
+              "Shared Hit Blocks": 795,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Shared I/O Read Time": 0.0,
+              "Shared I/O Write Time": 0.0,
+              "Local I/O Read Time": 0.0,
+              "Local I/O Write Time": 0.0,
+              "Temp I/O Read Time": 0.0,
+              "Temp I/O Write Time": 0.0,
+              "Plans": [
+                {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Hashed",
+                  "Partial Mode": "Simple",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 2148.09,
+                  "Total Cost": 2159.04,
+                  "Plan Rows": 1095,
+                  "Plan Width": 12,
+                  "Actual Startup Time": 2.458,
+                  "Actual Total Time": 2.546,
+                  "Actual Rows": 1523,
+                  "Actual Loops": 1,
+                  "Group Key": [
+                    "skier_id"
+                  ],
+                  "Planned Partitions": 0,
+                  "HashAgg Batches": 1,
+                  "Peak Memory Usage": 193,
+                  "Disk Usage": 0,
+                  "Shared Hit Blocks": 795,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Shared I/O Read Time": 0.0,
+                  "Shared I/O Write Time": 0.0,
+                  "Local I/O Read Time": 0.0,
+                  "Local I/O Write Time": 0.0,
+                  "Temp I/O Read Time": 0.0,
+                  "Temp I/O Write Time": 0.0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "swipe",
+                      "Alias": "swipe",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 2142.59,
+                      "Plan Rows": 1100,
+                      "Plan Width": 8,
+                      "Actual Startup Time": 0.514,
+                      "Actual Total Time": 2.291,
+                      "Actual Rows": 1533,
+                      "Actual Loops": 1,
+                      "Filter": "((resort_id = $1) AND (season_id = $2) AND (day_id = $3))",
+                      "Rows Removed by Filter": 75474,
+                      "Shared Hit Blocks": 795,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Shared I/O Read Time": 0.0,
+                      "Shared I/O Write Time": 0.0,
+                      "Local I/O Read Time": 0.0,
+                      "Local I/O Write Time": 0.0,
+                      "Temp I/O Read Time": 0.0,
+                      "Temp I/O Write Time": 0.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 2,
+          "Shared Read Blocks": 1,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Shared I/O Read Time": 0.017,
+          "Shared I/O Write Time": 0.0,
+          "Local I/O Read Time": 0.0,
+          "Local I/O Write Time": 0.0,
+          "Temp I/O Read Time": 0.0,
+          "Temp I/O Write Time": 0.0
+        },
+        "Planning Time": 0.03,
+        "Triggers": [],
+        "Execution Time": 2.676
+      }
+    },
+    "rollup": {
+      "sql": "/* skitrak_board_rollup */ SELECT skier_id, vertical FROM skier_day\n                 WHERE resort_id=%s AND season_id=%s AND day_id=%s\n                 ORDER BY vertical DESC, skier_id LIMIT %s",
+      "clientMs": [
+        0.331709,
+        0.274,
+        0.367625,
+        0.33575,
+        0.3535,
+        0.313833,
+        0.302459,
+        0.305708,
+        0.317333,
+        0.310083
+      ],
+      "medianClientMs": 0.31558299999999995,
+      "genericPlansBeforeExplain": 6,
+      "customPlansBeforeExplain": 5,
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.42,
+          "Total Cost": 7.66,
+          "Plan Rows": 127,
+          "Plan Width": 12,
+          "Actual Startup Time": 0.005,
+          "Actual Total Time": 0.018,
+          "Actual Rows": 100,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 5,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Shared I/O Read Time": 0.0,
+          "Shared I/O Write Time": 0.0,
+          "Local I/O Read Time": 0.0,
+          "Local I/O Write Time": 0.0,
+          "Temp I/O Read Time": 0.0,
+          "Temp I/O Write Time": 0.0,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "resort_day_rank",
+              "Relation Name": "skier_day",
+              "Alias": "skier_day",
+              "Startup Cost": 0.42,
+              "Total Cost": 73.08,
+              "Plan Rows": 1274,
+              "Plan Width": 12,
+              "Actual Startup Time": 0.005,
+              "Actual Total Time": 0.011,
+              "Actual Rows": 100,
+              "Actual Loops": 1,
+              "Index Cond": "((resort_id = $1) AND (season_id = $2) AND (day_id = $3))",
+              "Rows Removed by Index Recheck": 0,
+              "Heap Fetches": 0,
+              "Shared Hit Blocks": 5,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Shared I/O Read Time": 0.0,
+              "Shared I/O Write Time": 0.0,
+              "Local I/O Read Time": 0.0,
+              "Local I/O Write Time": 0.0,
+              "Temp I/O Read Time": 0.0,
+              "Temp I/O Write Time": 0.0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Shared I/O Read Time": 0.0,
+          "Shared I/O Write Time": 0.0,
+          "Local I/O Read Time": 0.0,
+          "Local I/O Write Time": 0.0,
+          "Temp I/O Read Time": 0.0,
+          "Temp I/O Write Time": 0.0
+        },
+        "Planning Time": 0.004,
+        "Triggers": [],
+        "Execution Time": 0.023
+      }
+    }
+  },
+  "rawToRollupTimeRatio": 9.77080514476382
+}

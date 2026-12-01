@@ -29,6 +29,10 @@ public class SkierServlet extends HttpServlet {
             return;
         }
         RequestStats.incrementGet();
+        if (urlPath != null && urlPath.matches("/[1-9][0-9]{0,9}/stats")) {
+            AnalyticsServlet.forward("/skiers" + urlPath, res);
+            return;
+        }
         if (urlPath == null || urlPath.isEmpty() || "/".equals(urlPath)) {
             writeResponse(res, HttpServletResponse.SC_BAD_REQUEST, "missing parameters");
             return;
@@ -87,6 +91,7 @@ public class SkierServlet extends HttpServlet {
             }
             SwipeMessage event = new SwipeMessage(id,
                     Integer.toString(Integer.parseInt(urlParts[1])),
+                    Integer.toString(Integer.parseInt(urlParts[3])),
                     Integer.toString(Integer.parseInt(urlParts[5])),
                     Integer.toString(Integer.parseInt(urlParts[7])),
                     liftRide.getLiftID(), lifts.get(liftRide.getLiftID()),

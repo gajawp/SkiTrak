@@ -1,0 +1,20 @@
+{
+  "events": 1000000,
+  "warmup": 32000,
+  "mainThreads": 32,
+  "resorts": 10,
+  "season": 2026,
+  "day": 32,
+  "inputBatchCap": 500,
+  "flushMs": 100,
+  "readerThreads": 2,
+  "writerThreads": 2,
+  "shards": [
+    "shard-a",
+    "shard-b",
+    "shard-c"
+  ],
+  "sampleSeconds": 5,
+  "platform": "Docker Compose",
+  "initialState": "new PostgreSQL and H2 stores"
+}

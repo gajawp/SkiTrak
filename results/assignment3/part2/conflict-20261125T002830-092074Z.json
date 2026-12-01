@@ -1,0 +1,103 @@
+{
+  "eventId": "87ca7bcf-6bd0-4e1c-a4b1-6b178fb6dbf8",
+  "submitted": {
+    "liftID": 2,
+    "time": 11
+  },
+  "postStatus": 201,
+  "queue": "skitrak.analytics.v3.dead",
+  "queueReadyBefore": 0,
+  "queueReadyAfter": 1,
+  "before": {
+    "fresh": 0,
+    "committedBatches": 1,
+    "retries": 0,
+    "deadLetters": 0,
+    "circuit": "closed",
+    "writePool": {
+      "requests_num": 1,
+      "requests_queued": 1,
+      "connections_num": 1,
+      "connections_ms": 12,
+      "requests_wait_ms": 13,
+      "usage_ms": 7,
+      "pool_min": 0,
+      "pool_max": 2,
+      "pool_size": 1,
+      "pool_available": 1,
+      "requests_waiting": 0
+    },
+    "persistedTotal": 77005,
+    "readPool": {
+      "requests_num": 5,
+      "requests_queued": 1,
+      "connections_num": 1,
+      "connections_ms": 19,
+      "requests_wait_ms": 19,
+      "usage_ms": 14,
+      "pool_min": 0,
+      "pool_max": 4,
+      "pool_size": 1,
+      "pool_available": 0,
+      "requests_waiting": 0
+    }
+  },
+  "after": {
+    "fresh": 0,
+    "committedBatches": 2,
+    "retries": 0,
+    "deadLetters": 1,
+    "circuit": "closed",
+    "writePool": {
+      "requests_num": 2,
+      "requests_queued": 1,
+      "connections_num": 1,
+      "connections_ms": 12,
+      "requests_wait_ms": 13,
+      "usage_ms": 10,
+      "pool_min": 0,
+      "pool_max": 2,
+      "pool_size": 1,
+      "pool_available": 1,
+      "requests_waiting": 0
+    },
+    "persistedTotal": 77005,
+    "readPool": {
+      "requests_num": 7,
+      "requests_queued": 1,
+      "connections_num": 1,
+      "connections_ms": 19,
+      "requests_wait_ms": 19,
+      "usage_ms": 16,
+      "pool_min": 0,
+      "pool_max": 4,
+      "pool_size": 1,
+      "pool_available": 0,
+      "requests_waiting": 0
+    }
+  },
+  "rowBefore": {
+    "skier_id": 17001,
+    "resort_id": 1,
+    "season_id": 2026,
+    "day_id": 1,
+    "lift_id": 2,
+    "minute": 10,
+    "vertical": 74,
+    "day_runs": 1,
+    "day_vertical": 74
+  },
+  "rowAfter": {
+    "skier_id": 17001,
+    "resort_id": 1,
+    "season_id": 2026,
+    "day_id": 1,
+    "lift_id": 2,
+    "minute": 10,
+    "vertical": 74,
+    "day_runs": 1,
+    "day_vertical": 74
+  },
+  "inspectedReason": "eventId reused with different ride fields",
+  "passed": true
+}

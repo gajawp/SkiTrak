@@ -9,6 +9,9 @@ public final class Topology {
     private Topology() {}
     public static void declare(Channel c) throws IOException {
         c.exchangeDeclare(EXCHANGE, BuiltinExchangeType.TOPIC, true);
+        // Bind the durable history queue before accepting a swipe, including during v3 restarts.
+        c.queueDeclare("skitrak.analytics.v3", true, false, false, null);
+        c.queueBind("skitrak.analytics.v3", EXCHANGE, "resort.*");
         c.exchangeDeclare("skitrak.dead", BuiltinExchangeType.TOPIC, true);
         c.queueDeclare("skitrak.dead", true, false, false, null);
         c.queueBind("skitrak.dead", "skitrak.dead", "#");

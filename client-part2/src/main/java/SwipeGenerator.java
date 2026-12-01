@@ -45,14 +45,7 @@ public final class SwipeGenerator implements Runnable {
                             "Swipe generation was interrupted");
                 }
 
-                SwipeEvent event = new SwipeEvent(
-                        random.nextInt(100_000) + 1,
-                        random.nextInt(resortCount) + 1,
-                        random.nextInt(40) + 1,
-                        seasonID,
-                        dayID,
-                        random.nextInt(360) + 1
-                );
+                SwipeEvent event = randomEvent(random, resortCount, seasonID, dayID);
 
                 // The queue must have room for all events because
                 // generation completes before senders start.
@@ -66,6 +59,11 @@ public final class SwipeGenerator implements Runnable {
         } catch (RuntimeException error) {
             failure = error;
         }
+    }
+
+    static SwipeEvent randomEvent(ThreadLocalRandom random, int resorts, int season, int day) {
+        return new SwipeEvent(random.nextInt(1, 100001), random.nextInt(1, resorts + 1),
+                random.nextInt(1, 41), season, day, random.nextInt(1, 361));
     }
 
     public int getGeneratedCount() {

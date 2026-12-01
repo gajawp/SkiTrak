@@ -1,0 +1,15 @@
+{
+  "profile": "endurance",
+  "events": 6980400,
+  "warmup": 0,
+  "targetRate": 3878,
+  "threads": 32,
+  "resorts": 10,
+  "season": 2026,
+  "day": 33,
+  "batch": 500,
+  "flushMs": 100,
+  "amqpReaders": 2,
+  "dbWriters": 2,
+  "sampleIntervalSeconds": 5
+}

@@ -1,0 +1,91 @@
+{
+  "trial": "results/assignment3/part2/batch-500-flush-100-20261124-161816-708511",
+  "batchSize": 500,
+  "flushMs": 100,
+  "trialNewRides": 15000,
+  "trialCommittedBatches": 70,
+  "trialWritePool": {
+    "before": {
+      "pool_min": 0,
+      "pool_max": 2,
+      "pool_size": 0,
+      "pool_available": 0,
+      "requests_waiting": 0
+    },
+    "after": {
+      "requests_num": 70,
+      "requests_queued": 2,
+      "connections_num": 2,
+      "connections_ms": 12,
+      "requests_wait_ms": 20,
+      "usage_ms": 358,
+      "pool_min": 0,
+      "pool_max": 2,
+      "pool_size": 2,
+      "pool_available": 2,
+      "requests_waiting": 0
+    },
+    "delta": {
+      "requests_num": 70,
+      "connections_num": 2,
+      "connections_errors": 0,
+      "requests_errors": 0,
+      "requests_queued": 2,
+      "requests_wait_ms": 20
+    }
+  },
+  "liveStatsRequests": 12,
+  "maxConcurrentClients": 4,
+  "liveReadPool": {
+    "before": {
+      "requests_num": 22,
+      "requests_queued": 3,
+      "connections_num": 9,
+      "connections_ms": 54,
+      "requests_wait_ms": 6758,
+      "usage_ms": 87,
+      "returns_bad": 1,
+      "connections_errors": 6,
+      "requests_errors": 1,
+      "pool_min": 0,
+      "pool_max": 4,
+      "pool_size": 2,
+      "pool_available": 1,
+      "requests_waiting": 0
+    },
+    "after": {
+      "requests_num": 35,
+      "requests_queued": 12,
+      "connections_num": 11,
+      "connections_ms": 64,
+      "requests_wait_ms": 6768,
+      "usage_ms": 112,
+      "returns_bad": 1,
+      "connections_errors": 6,
+      "requests_errors": 1,
+      "pool_min": 0,
+      "pool_max": 4,
+      "pool_size": 4,
+      "pool_available": 3,
+      "requests_waiting": 0
+    },
+    "delta": {
+      "requests_num": 13,
+      "connections_num": 2,
+      "connections_errors": 0,
+      "requests_errors": 0,
+      "requests_queued": 9,
+      "requests_wait_ms": 10
+    }
+  },
+  "persistedBeforeLiveReads": 77007,
+  "persistedAfterLiveReads": 77007,
+  "checks": {
+    "readCheckoutsObserved": true,
+    "readConnectionsReused": true,
+    "writeConnectionsReused": true,
+    "noReadCheckoutErrors": true,
+    "noWriteCheckoutErrors": true
+  },
+  "passed": true
+}

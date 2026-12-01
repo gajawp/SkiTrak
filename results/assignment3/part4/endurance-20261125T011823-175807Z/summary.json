@@ -1,0 +1,189 @@
+{
+  "events": 6980400,
+  "persistedBefore": 1577007,
+  "persistedAfter": 8557407,
+  "hotBefore": 1577003,
+  "hotAfter": 8557403,
+  "ingestStartEpoch": 1795569505.388,
+  "ingestSeconds": 1889.077164,
+  "lastWriteEpoch": 1795571394.492602,
+  "ingestToLastWriteSeconds": 1889.105,
+  "persistedSwipesPerSecond": 3695.08,
+  "committedBatches": 35200,
+  "writeIntervals": [
+    {
+      "fromSeconds": 0.0,
+      "toSeconds": 188.91,
+      "rides": 714691,
+      "batchCount": 3642,
+      "persistedSwipesPerSecond": 3783.23,
+      "p95BatchWriteMs": 35.585
+    },
+    {
+      "fromSeconds": 188.91,
+      "toSeconds": 377.821,
+      "rides": 724410,
+      "batchCount": 3689,
+      "persistedSwipesPerSecond": 3834.67,
+      "p95BatchWriteMs": 45.87
+    },
+    {
+      "fromSeconds": 377.821,
+      "toSeconds": 566.731,
+      "rides": 719058,
+      "batchCount": 3674,
+      "persistedSwipesPerSecond": 3806.34,
+      "p95BatchWriteMs": 87.486
+    },
+    {
+      "fromSeconds": 566.731,
+      "toSeconds": 755.642,
+      "rides": 708849,
+      "batchCount": 3664,
+      "persistedSwipesPerSecond": 3752.3,
+      "p95BatchWriteMs": 121.62
+    },
+    {
+      "fromSeconds": 755.642,
+      "toSeconds": 944.552,
+      "rides": 697144,
+      "batchCount": 3608,
+      "persistedSwipesPerSecond": 3690.34,
+      "p95BatchWriteMs": 158.049
+    },
+    {
+      "fromSeconds": 944.552,
+      "toSeconds": 1133.463,
+      "rides": 694871,
+      "batchCount": 3581,
+      "persistedSwipesPerSecond": 3678.31,
+      "p95BatchWriteMs": 178.133
+    },
+    {
+      "fromSeconds": 1133.463,
+      "toSeconds": 1322.373,
+      "rides": 694834,
+      "batchCount": 3478,
+      "persistedSwipesPerSecond": 3678.11,
+      "p95BatchWriteMs": 229.643
+    },
+    {
+      "fromSeconds": 1322.373,
+      "toSeconds": 1511.284,
+      "rides": 658249,
+      "batchCount": 3360,
+      "persistedSwipesPerSecond": 3484.45,
+      "p95BatchWriteMs": 245.534
+    },
+    {
+      "fromSeconds": 1511.284,
+      "toSeconds": 1700.194,
+      "rides": 687306,
+      "batchCount": 3183,
+      "persistedSwipesPerSecond": 3638.26,
+      "p95BatchWriteMs": 295.361
+    },
+    {
+      "fromSeconds": 1700.194,
+      "toSeconds": 1889.105,
+      "rides": 680988,
+      "batchCount": 3321,
+      "persistedSwipesPerSecond": 3604.82,
+      "p95BatchWriteMs": 250.161
+    }
+  ],
+  "successfulBatchWriteMs": {
+    "p50": 18.848,
+    "p95": 178.75,
+    "p99": 342.258
+  },
+  "databaseRetries": 0,
+  "newDeadLetters": 0,
+  "samples": 381,
+  "missedSamples": 0,
+  "peakSampledAnalyticsDepth": 6260,
+  "peakSampledResortDepth": 40923,
+  "finalQueueDepths": {
+    "analytics": 0,
+    "resorts": 0
+  },
+  "peakSampledDbCpuPercent": 123.67,
+  "peakSampledDbMemoryMiB": 1144.83,
+  "swipesInMetricsWindow": 6980400,
+  "endurance": {
+    "plannedSeconds": 1800.0,
+    "targetSwipesPerSecond": 3878,
+    "acceptedSwipesPerSecond": 3695.14,
+    "persistedPercentOfTarget": 95.28,
+    "httpRetries": 0,
+    "writerRssMiB": {
+      "start": 46.0,
+      "min": 22.61,
+      "peak": 46.0,
+      "end": 27.7
+    },
+    "containerMemoryMiB": {
+      "skitrak-a3-postgres-1": {
+        "start": 231.5,
+        "min": 198.9,
+        "peak": 1144.83,
+        "end": 1144.83
+      },
+      "deployment-rabbitmq-1": {
+        "start": 175.4,
+        "min": 175.4,
+        "peak": 374.8,
+        "end": 221.9
+      },
+      "skitrak-a3-ingest": {
+        "start": 407.5,
+        "min": 395.5,
+        "peak": 425.4,
+        "end": 397.3
+      },
+      "skitrak-a3-leaderboard": {
+        "start": 2591.74,
+        "min": 1143.81,
+        "peak": 3412.99,
+        "end": 2830.34
+      }
+    },
+    "databaseVolumeFreeGiB": {
+      "start": 406.036,
+      "min": 337.254,
+      "peak": 406.036,
+      "end": 337.254
+    },
+    "dbSizeMiB": {
+      "start": 450.19,
+      "min": 450.19,
+      "peak": 1701.78,
+      "end": 1701.78
+    },
+    "pools": {
+      "readPool": {
+        "limit": 4,
+        "size": {
+          "start": 1,
+          "min": 1,
+          "peak": 2,
+          "end": 2
+        },
+        "maxSampledWaiting": 0,
+        "checkoutErrors": 0
+      },
+      "writePool": {
+        "limit": 2,
+        "size": {
+          "start": 0,
+          "min": 0,
+          "peak": 2,
+          "end": 2
+        },
+        "maxSampledWaiting": 0,
+        "checkoutErrors": 0
+      }
+    },
+    "metricsHttp200": true
+  }
+}

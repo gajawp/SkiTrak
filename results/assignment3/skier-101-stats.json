@@ -1,0 +1,24 @@
+{
+    "skierID": 101,
+    "totalRuns": 3,
+    "favoriteLift": 2,
+    "totalVertical": 229,
+    "perResortDay": [
+        {
+            "resortID": 1,
+            "seasonID": 2026,
+            "dayID": 1,
+            "totalRuns": 2,
+            "totalVertical": 148,
+            "favoriteLift": 2
+        },
+        {
+            "resortID": 2,
+            "seasonID": 2026,
+            "dayID": 2,
+            "totalRuns": 1,
+            "totalVertical": 81,
+            "favoriteLift": 3
+        }
+    ]
+}

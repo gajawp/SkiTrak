@@ -1,0 +1,31 @@
+{
+  "events": 500000,
+  "persistedBefore": 77007,
+  "persistedAfter": 577007,
+  "hotBefore": 77003,
+  "hotAfter": 577003,
+  "ingestStartEpoch": 1795568649.333,
+  "ingestSeconds": 106.639,
+  "lastWriteEpoch": 1795568756.059905,
+  "ingestToLastWriteSeconds": 106.727,
+  "persistedSwipesPerSecond": 4684.85,
+  "committedBatches": 2047,
+  "successfulBatchWriteMs": {
+    "p50": 9.633,
+    "p95": 14.614,
+    "p99": 59.309
+  },
+  "databaseRetries": 0,
+  "newDeadLetters": 0,
+  "samples": 25,
+  "missedSamples": 0,
+  "peakSampledAnalyticsDepth": 489,
+  "peakSampledResortDepth": 107,
+  "finalQueueDepths": {
+    "analytics": 0,
+    "resorts": 0
+  },
+  "peakSampledDbCpuPercent": 12.44,
+  "peakSampledDbMemoryMiB": 177.6,
+  "swipesInMetricsWindow": 500000
+}
