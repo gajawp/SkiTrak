@@ -24,6 +24,12 @@ import sample_part4 as monitor
 
 ANALYTICS = "skitrak.analytics.v3"
 INTERVAL = 5
+# The analytics writer runs alongside this script by default. On a split fleet it
+# already runs as the skitrak-analytics service on the data host, and starting a
+# second copy would fight it for the analytics queue.
+MANAGED_WRITER = os.environ.get("SKITRAK_MANAGED_WRITER", "1").lower() not in (
+    "0", "false", "no",
+)
 
 
 @contextmanager
@@ -76,22 +82,43 @@ def boundary_sample(db, auth, stream, samples, writer_pid=None):
             time.sleep(1)
 
 
-def wait_for_writer(proc, params):
+@contextmanager
+def writer_process(out, env):
+    """Own a local analytics writer, or adopt the one already running on the fleet."""
+    if MANAGED_WRITER:
+        with process(
+            [sys.executable, str(ROOT / "consumer-v3/api.py")], out / "writer.log", env=env
+        ) as child:
+            yield child
+        return
+    (out / "writer.log").write_text(
+        "The analytics writer was not started by this run (SKITRAK_MANAGED_WRITER=0).\n"
+        f"It is expected to be running already, serving {API}/status.\n"
+        "Collect its log from the data host with: journalctl -u skitrak-analytics\n"
+    )
+    yield None
+
+
+def wait_for_writer(proc, params, readers=2):
     until = time.monotonic() + 40
     with pika.BlockingConnection(params) as conn:
         channel = conn.channel()
         while time.monotonic() < until:
-            if proc.poll() is not None:
+            if proc is not None and proc.poll() is not None:
                 raise RuntimeError("Writer exited at startup. See writer.log.")
             state = channel.queue_declare(ANALYTICS, passive=True).method
-            if state.consumer_count == 2:
+            # One AMQP consumer per reader thread; AMQP_READERS sets how many.
+            if state.consumer_count == readers:
                 try:
                     if get(API + "/status").get("circuit") == "closed":
                         return
                 except URLError:
                     pass
             time.sleep(0.3)
-    raise RuntimeError("Writer did not become ready. See writer.log.")
+    raise RuntimeError(
+        f"Writer did not become ready: expected {readers} consumers on {ANALYTICS}. "
+        "See writer.log."
+    )
 
 
 def memory_bytes(sample, container=monitor.PG):
@@ -173,6 +200,10 @@ def summarize(out, samples, events, hot_before, hot_after, target_rate=0):
         )
     latencies = sorted(b["writeMs"] for b in batches)
     analytics_peak, resort_peak = map(max, zip(*(depths(s) for s in samples), strict=True))
+    # SKITRAK_CPU_MODE=none, or an ssh host set that omits the database, leaves these out.
+    db_sampled = [s for s in samples if monitor.PG in s["containers"]]
+    db_cpu = [s["containers"][monitor.PG]["cpu_percent"] for s in db_sampled]
+    db_memory = [memory_bytes(s) for s in db_sampled]
     summary = {
         "events": events,
         "persistedBefore": before["persistedTotal"],
@@ -198,8 +229,8 @@ def summarize(out, samples, events, hot_before, hot_after, target_rate=0):
         "peakSampledAnalyticsDepth": analytics_peak,
         "peakSampledResortDepth": resort_peak,
         "finalQueueDepths": dict(zip(("analytics", "resorts"), depths(samples[-1]), strict=True)),
-        "peakSampledDbCpuPercent": max(s["containers"][monitor.PG]["cpu_percent"] for s in samples),
-        "peakSampledDbMemoryMiB": round(max(map(memory_bytes, samples)) / 2**20, 2),
+        "peakSampledDbCpuPercent": max(db_cpu, default=None),
+        "peakSampledDbMemoryMiB": round(max(db_memory) / 2**20, 2) if db_memory else None,
         "swipesInMetricsWindow": sum(s["runs"] for s in metrics["swipesPerSecond"])
         if metrics
         else None,
@@ -232,10 +263,13 @@ def summarize(out, samples, events, hot_before, hot_after, target_rate=0):
             "containerMemoryMiB": {
                 c: trend([round(memory_bytes(s, c) / 2**20, 2) for s in samples])
                 for c in monitor.CONTAINERS
+                if all(c in s["containers"] for s in samples)
             },
             "databaseVolumeFreeGiB": trend(
                 [round(s["db_volume_available_bytes"] / 2**30, 3) for s in samples]
-            ),
+            )
+            if all(s["db_volume_available_bytes"] is not None for s in samples)
+            else None,
             "dbSizeMiB": trend([round(s["db"]["db_bytes"] / 2**20, 2) for s in samples]),
             "pools": pools,
             "metricsHttp200": metrics is not None,
@@ -297,7 +331,18 @@ def plot(out, samples, summary):
         plt.close(fig)
 
 
-def run(events=500_000, day=31, *, name="baseline", target_rate=0):
+def run(
+    events=500_000,
+    day=31,
+    *,
+    name="baseline",
+    target_rate=0,
+    threads=32,
+    batch=500,
+    flush_ms=100,
+    amqp_readers=2,
+    db_writers=2,
+):
     import shutil
 
     if (
@@ -309,25 +354,32 @@ def run(events=500_000, day=31, *, name="baseline", target_rate=0):
         raise SystemExit("Compile client-part2 before starting the endurance run.")
     if not (ROOT / "consumer-v3/api.py").is_file():
         raise SystemExit("Place this script in the project's load-tests folder.")
-    with socket.socket() as sock:
-        if sock.connect_ex(("127.0.0.1", 9091)) == 0:
-            raise SystemExit(
-                "Port 9091 is in use. Stop the foreground analytics writer with Control-C."
-            )
+    if MANAGED_WRITER:
+        with socket.socket() as sock:
+            if sock.connect_ex(("127.0.0.1", 9091)) == 0:
+                raise SystemExit(
+                    "Port 9091 is in use. Stop the foreground analytics writer with Control-C."
+                )
+    elif "writePool" not in get(API + "/status"):
+        raise SystemExit(
+            f"SKITRAK_MANAGED_WRITER is off, but {API} is not serving the analytics writer."
+        )
     for base in (HOT, BASE):
         if get(base + "/health").get("status") != "UP":
             raise SystemExit(f"Service unavailable at {base}")
     env = os.environ.copy()
     if not env.get("RABBITMQ_PASSWORD"):
-        env["RABBITMQ_USER"] = monitor.docker(
-            "exec", monitor.BROKER, "printenv", "RABBITMQ_DEFAULT_USER"
+        env["RABBITMQ_USER"] = monitor.secret(
+            "RABBITMQ_USER", monitor.BROKER, "RABBITMQ_DEFAULT_USER"
         )
-        env["RABBITMQ_PASSWORD"] = monitor.docker(
-            "exec", monitor.BROKER, "printenv", "RABBITMQ_DEFAULT_PASS"
+        env["RABBITMQ_PASSWORD"] = monitor.secret(
+            "RABBITMQ_PASSWORD", monitor.BROKER, "RABBITMQ_DEFAULT_PASS"
         )
     if not env.get("DATABASE_URL"):
-        env["DATABASE_URL"] = "host=127.0.0.1 port=5432 dbname=skitrak user=skitrak"
-        env["PGPASSWORD"] = monitor.docker("exec", monitor.PG, "printenv", "POSTGRES_PASSWORD")
+        env["DATABASE_URL"] = (
+            f"host={monitor.PG_HOST} port={monitor.PG_PORT} dbname=skitrak user=skitrak"
+        )
+        env["PGPASSWORD"] = monitor.secret("PGPASSWORD", monitor.PG, "POSTGRES_PASSWORD")
     user, password = env.get("RABBITMQ_USER", "skitrak"), env["RABBITMQ_PASSWORD"]
     params = pika.ConnectionParameters(
         env.get("RABBITMQ_HOST", "127.0.0.1"),
@@ -353,32 +405,30 @@ def run(events=500_000, day=31, *, name="baseline", target_rate=0):
             "events": events,
             "warmup": warmup,
             "targetRate": target_rate,
-            "threads": 32,
+            "threads": threads,
             "resorts": 10,
             "season": 2026,
             "day": day,
-            "batch": 500,
-            "flushMs": 100,
-            "amqpReaders": 2,
-            "dbWriters": 2,
+            "batch": batch,
+            "flushMs": flush_ms,
+            "amqpReaders": amqp_readers,
+            "dbWriters": db_writers,
             "sampleIntervalSeconds": INTERVAL,
         },
     )
     env.update(
-        BATCH_SIZE="500",
-        FLUSH_MS="100",
-        AMQP_READERS="2",
-        DB_WRITERS="2",
+        BATCH_SIZE=str(batch),
+        FLUSH_MS=str(flush_ms),
+        AMQP_READERS=str(amqp_readers),
+        DB_WRITERS=str(db_writers),
         API_PORT="9091",
         API_HOST="127.0.0.1",
         BATCH_LOG=str(out / "batches.jsonl"),
     )
     samples = []
-    with process(
-        [sys.executable, str(ROOT / "consumer-v3/api.py")], out / "writer.log", env=env
-    ) as writer:
-        wait_for_writer(writer, params)
-        writer_pid = writer.pid if target_rate else None
+    with writer_process(out, env) as writer:
+        wait_for_writer(writer, params, amqp_readers)
+        writer_pid = writer.pid if (target_rate and writer is not None) else None
         options = {"password": env["PGPASSWORD"]} if env.get("PGPASSWORD") else {}
         with (
             psycopg.connect(
@@ -407,7 +457,7 @@ def run(events=500_000, day=31, *, name="baseline", target_rate=0):
                 "target/classes",
                 "PacedLoadClient" if target_rate else "LoadClient",
                 BASE,
-                "32",
+                str(threads),
                 "10",
                 "2026",
                 str(day),
@@ -419,7 +469,7 @@ def run(events=500_000, day=31, *, name="baseline", target_rate=0):
             with process(cmd, out / "client.log", cwd=ROOT / "client-part2", env=env) as client:
                 while client.poll() is None:
                     at = time.monotonic()
-                    if writer.poll() is not None:
+                    if writer is not None and writer.poll() is not None:
                         raise RuntimeError("Writer stopped. See writer.log.")
                     try:
                         capture(db, auth, stream, samples, writer_pid)
@@ -473,7 +523,28 @@ if __name__ == "__main__":
     modes.add_argument(
         "--plot-run", type=Path, help="Create the chart from an existing run without sending swipes"
     )
+    parser.add_argument("--threads", type=int, default=32, help="Java client sender threads")
+    parser.add_argument("--batch", type=int, default=500, help="Writer rows per transaction")
+    parser.add_argument("--flush-ms", type=int, default=100, help="Writer flush interval")
+    parser.add_argument("--amqp-readers", type=int, default=2, help="Writer AMQP reader tasks")
+    parser.add_argument("--db-writers", type=int, default=2, help="Writer database tasks")
     args = parser.parse_args()
+    for name_, value in (
+        ("--threads", args.threads),
+        ("--batch", args.batch),
+        ("--flush-ms", args.flush_ms),
+        ("--amqp-readers", args.amqp_readers),
+        ("--db-writers", args.db_writers),
+    ):
+        if value < 1:
+            parser.error(f"{name_} must be at least 1.")
+    tuning = {
+        "threads": args.threads,
+        "batch": args.batch,
+        "flush_ms": args.flush_ms,
+        "amqp_readers": args.amqp_readers,
+        "db_writers": args.db_writers,
+    }
     if args.plot_run:
         folder = args.plot_run
         data = [json.loads(s) for s in (folder / "monitor.jsonl").read_text().splitlines()]
@@ -485,8 +556,14 @@ if __name__ == "__main__":
     elif args.endurance is not None:
         if not 1 <= args.endurance <= (2**31 - 100) // 1800:
             parser.error("Endurance rate must be positive and fit the Java event counter.")
-        run(events=args.endurance * 1800, day=33, name="endurance", target_rate=args.endurance)
+        run(
+            events=args.endurance * 1800,
+            day=33,
+            name="endurance",
+            target_rate=args.endurance,
+            **tuning,
+        )
     elif args.stress:
-        run(events=1_000_000, day=32, name="stress")
+        run(events=1_000_000, day=32, name="stress", **tuning)
     else:
-        run()
+        run(**tuning)

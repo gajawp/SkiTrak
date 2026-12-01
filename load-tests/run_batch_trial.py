@@ -17,9 +17,11 @@ from urllib.request import urlopen
 import pika
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "http://127.0.0.1:18081/ski-servlet"
-HOT = "http://127.0.0.1:9090"
-API = "http://127.0.0.1:9091"
+# Endpoints default to a single-host stack. Set these to the fleet's private
+# addresses to drive tiers that live on separate EC2 instances.
+BASE = os.environ.get("SKITRAK_BASE_URL", "http://127.0.0.1:18081/ski-servlet")
+HOT = os.environ.get("SKITRAK_HOT_URL", "http://127.0.0.1:9090")
+API = os.environ.get("SKITRAK_API_URL", "http://127.0.0.1:9091")
 EVENTS = 15_000
 READERS = WRITERS = 2
 

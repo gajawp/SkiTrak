@@ -1,6 +1,27 @@
 # SkiTrak deployment and monitoring runbook
 
-This documents the existing AWS lab deployment as observed on 10 November 2026 UTC. It is not a bootstrap installer. Public IP addresses can change when instances stop and start; verify them before reuse.
+The historical AWS lab settings below were recorded on 10 November 2026 UTC. Public IP addresses can change when instances stop and start, so verify them before reuse.
+
+## Assignment 3 on multiple EC2 instances
+
+Use the existing ALB as the load-test endpoint and start with one active Tomcat target. Add a second
+identical target for the comparison. The load generator runs on a separate host so its CPU usage is
+independent of the server measurements.
+
+| Placement | Configuration |
+| --- | --- |
+| ALB and Tomcat | Register each Tomcat on port 8080 and use `/ski-servlet/health` for ALB health checks. Give each Tomcat a unique `SERVER_ID`, the same private `RABBITMQ_HOST`, and `ANALYTICS_BASE_URL=http://<analytics-private-ip>:9091`. |
+| RabbitMQ | On the broker host set `RABBITMQ_BIND_ADDRESS` to its private IPv4 address before starting `deployment/compose.yaml`. Allow inbound AMQP on 5672 from the Tomcat, leaderboard, and analytics hosts. The management port stays on loopback. |
+| Live leaderboard | Run one Java consumer with its own H2 data directory and the broker's private address. It owns all ten resort queues and publishes updates to the shared WebSocket backplane. |
+| PostgreSQL and analytics | Run PostgreSQL and the Python API/writer on the same host. Use the existing `database/compose.yaml` and set `DATABASE_URL` to the local PostgreSQL listener. Run `consumer-v3/api.py` with `API_HOST` set to that EC2 host's private IPv4 address. Give it the broker settings and allow inbound 9091 from Tomcat. |
+
+Before benchmarking, verify each ALB target is healthy. Submit a swipe for a fresh test day through the ALB and verify
+that it appears in both the live leaderboard and persisted stats. Check successful POST response
+headers for both `X-Server-ID` values after the second target is active.
+
+Keep the load generator, broker, consumers, database, request mix, and data distribution fixed for
+both runs. Compare successful POSTs/s, stats GET p95/p99 and errors (including 429s), committed swipes/s,
+ready backlog and drain time for both processing paths, and CPU utilization for each host.
 
 ## Components and addresses
 
@@ -156,6 +177,32 @@ python3 /home/ec2-user/monitor_rabbitmq.py \
 
 It prompts for the password. Retain the script in the repository's `monitoring/` directory as well as its CSV outputs; this document does not replace the script.
 
+### Repeat the one-ingest comparison
+
+For the 500,000-swipe, 512-thread run, set the client URL to the selected ingest host directly. Use the same 32,000-swipe warmup, ten resorts, consumer configuration and starting H2 dataset when comparing runs. The original direct run and its matching broker data are in `results/assignment2-single-ingest-512threads-20261107-235555.log` and `results/rabbitmq-20261108-075431/`.
+
+On the Mac, set `INGEST_IP`, `BROKER_IP`, `CONSUMER_IP` and `SSH_KEY` to the current lab values. Start these collectors before sending swipes. Each filename identifies its role. The command records CPU and I/O wait, available memory, per-device disk activity, and network traffic once every two seconds for 15 minutes.
+
+```bash
+metrics_run="results/a2-single-$(date -u +%Y%m%d-%H%M%S)"
+mkdir -p "$metrics_run"
+for role in ingest broker consumer; do
+  case "$role" in
+    ingest)   host=${INGEST_IP:?Set INGEST_IP} ;;
+    broker)   host=${BROKER_IP:?Set BROKER_IP} ;;
+    consumer) host=${CONSUMER_IP:?Set CONSUMER_IP} ;;
+  esac
+  ssh -i "${SSH_KEY:?Set SSH_KEY}" "ec2-user@$host" \
+    'export LC_ALL=C TZ=UTC S_TIME_FORMAT=ISO; hostname; date -u; sar -u -r -d -n DEV 2 450' \
+    >"$metrics_run/$role.log" 2>&1 &
+done
+wait
+```
+
+In another terminal, run the broker queue collector shown above, then the existing Java client. Align the two recordings using the earliest request timestamp and the latest response timestamp in `swipes.csv`. Keep recording until the expected unique count is reached and the resort queues have drained. Use the same procedure for the four-ingest 1M replay, collecting each active ingest host. Compare publish and ACK rates during the main phase and the slope of ready plus unacknowledged depth. Falling depth only after the final POST demonstrates drainage.
+
+For a controlled tuning trial, start with `consumer/src/main/java/skitrak/StandingsStore.java`. In `applyBatch` the totals loop executes an UPDATE per skier/day and a second INSERT for new totals. Measure time spent in that loop and time spent in the durable commit before changing either. If the loop dominates, compare a set-based totals update on the same H2 state, with the same consumer settings, traffic and durability. Keep deduplication, totals and outbox in the same transaction and ACK after confirmed publication. Evaluate both peak and sustained queue depth, accepted POSTs/s, end-to-end throughput and unique counts.
+
 ## Evidence and interpretation
 
 The latest 500k run increased the count from 9,310,076 to 9,810,076, with zero HTTP failures/retries. Final verification `leaderboard-verification-20261109-164800.json` passed all ten resorts with a stable count. Keep the raw load log, `part2-512threads-1794271327161` CSVs, six host logs, queue-monitor CSVs and isolated latency JSON with the report.
@@ -167,7 +214,7 @@ A request UUID must remain unchanged across retries after an uncertain outcome. 
 - Put the architecture/results PDFs in a repository documentation directory and link them from the main README.
 - Put this runbook under `deployment/` and the actual monitoring/verifier scripts under their documented paths.
 - Review `AI_USAGE.md` for accurate personal attribution and retain only genuine transcript material.
-- Include the Git repository URL in the Canvas submission PDF. It has not yet been supplied for the generated documents.
+- The Canvas submission PDF links to the SkiTrak repository. Verify that the published branch contains the version being submitted.
 - Verify `server-v2`, `consumer`, `deployment` and `monitoring` are present; run the Maven tests and inspect Git changes before committing.
 - Ensure no key files, credentials, databases, build outputs or unintended large CSVs are staged.
 - Preserve raw evidence outside Git if file sizes are impractical, and document its location rather than silently omitting it.

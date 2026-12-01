@@ -6,7 +6,7 @@ services:
       RABBITMQ_DEFAULT_USER: skitrak
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD}
     ports:
-      - "127.0.0.1:5672:5672"
+      - "${RABBITMQ_BIND_ADDRESS:-127.0.0.1}:5672:5672"
       - "127.0.0.1:15672:15672"
     volumes:
       - rabbit-data:/var/lib/rabbitmq
