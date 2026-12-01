@@ -1,3 +1,25 @@
+# AI usage reflection — SkiTrak Assignment 3
+
+Author: Preethi Gajawada
+
+I used ChatGPT and Codex to help draft the PostgreSQL schema and write-behind consumer, connect the stats and metrics routes to Tomcat, and write scripts for replay, recovery, and load testing. AI also helped analyze the logs and draft the reports. I ran the experiments on my Mac and used the client output, PostgreSQL counts, and live leaderboard to check the results.
+
+## Two suggestions I used
+
+1. **Use the event UUID to make a replay safe.** The writer inserts the ride and updates the summaries in one transaction. I replayed the same ride and saw one stored row and 74 vertical. I then reused that UUID with a different ride minute. The writer sent the conflicting message to the dead-letter queue and kept the original totals. [Replay and conflict results](results/assignment3/part2/)
+2. **Maintain daily skier totals for the leaderboard.** I compared a query that groups the raw rides with one that reads the daily totals. They returned the same top 100 in all ten timed pairs. Median query-and-fetch time fell from 3.083 ms to 0.316 ms, which justified maintaining the summary on each write. [Leaderboard query comparison](results/assignment3/part3/leaderboard-query-20261125T005035-219479Z.json)
+
+## Two corrections I made during testing
+
+1. **I corrected the initial Tomcat setup.** Tomcat returned skier stats, but its health endpoint returned 503, port 9090 had no live consumer, and the resort queues showed zero consumers. A successful GET had only tested the read path. I started an ingest container on the broker’s Docker network, started the leaderboard consumer, then posted one ride and matched its UUID in PostgreSQL before running the load client.
+2. **I changed how I evaluated the sharding result.** The direct database benchmark made three shards look promising for writes. I asked to repeat the million-ride Part 4 workload through Tomcat, RabbitMQ, and both consumers before deciding whether sharding helped SkiTrak. On my Mac, one database persisted 4,847.64 rides/s and three shards persisted 4,424.30 rides/s. I kept sharding as an additional experiment. The original database already held 577,007 rides and the shards started empty, so the 8.73% difference describes those two runs. [End-to-end comparison](results/assignment3/sharded-stress/3-shard-20261125T030105-215711Z/comparison.md)
+
+## A tradeoff I had to decide
+
+The fastest short batch trial used a 1,000-ride cap and a 100 ms flush interval. It reached 4,328.44 persisted rides/s with a 14.010 ms p95 batch write. At the same flush interval, a 500-ride cap reached 4,119.84 rides/s with a 9.061 ms p95. I used 500 for the longer runs because giving up about 4.8% of peak trial throughput reduced p95 batch write time by about 35%. A skier who reads stats immediately after a successful POST can still see the previous total while the analytics writer catches up. [Batch trials](results/assignment3/part2/)
+
+---
+
 # AI usage reflection - SkiTrak Assignment 2
 
 Author: Preethi Gajawada
@@ -54,4 +76,4 @@ This distinction mattered in the in-flight consumer crash test: all 100,000 HTTP
 
 ## Transcript evidence
 
-This reflection refers to the actual project conversation, terminal outputs, source corrections and saved results. No transcript link has been inserted because no share link was supplied. If a transcript is included, export the real exchange and remove credentials before publishing; do not fabricate a transcript.
+[Assignment 2 chat transcript](https://chatgpt.com/share/6af28966-74e8-83e8-a59c-6f90455f6e67)
